@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tómbola de la Feria</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tombola.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a href="../index.html" class="btn-fair btn-small">⬅ Menú</a>
+
+        <div class="sign">
+            <div class="sign-bulbs" id="sign-bulbs" aria-hidden="true"></div>
+            <h1>TÓMBOLA</h1>
+            <p>¡Siempre toca, siempre toca!</p>
+        </div>
+
+        <div class="top-actions">
+            <div class="music-ctl">
+                <div class="music-row" title="Volumen de la música de fondo">
+                    <button type="button" id="btn-music" class="music-icon" title="Silenciar / activar música">🎵</button>
+                    <input type="range" id="music-volume" min="0" max="100" step="1" aria-label="Volumen de la música">
+                </div>
+                <div class="music-row" title="Línea de tiempo de la música">
+                    <button type="button" id="btn-music-play" class="music-icon" title="Pausar / reanudar música">⏸️</button>
+                    <input type="range" id="music-seek" min="0" max="0" step="0.1" value="0" aria-label="Posición de la música">
+                    <span id="music-time" class="music-time">0:00 / 0:00</span>
+                </div>
+            </div>
+            <button id="btn-sound" class="btn-fair btn-small" title="Efectos de sonido">🔊</button>
+            <button id="btn-fullscreen" class="btn-fair btn-small" title="Pantalla completa">⛶</button>
+            <button id="btn-config" class="btn-fair btn-small" title="Configurar">⚙️</button>
+        </div>
+    </header>
+
+    <main class="fair">
+        <section class="stage">
+            <div class="drum-wrap">
+                <div class="spotlight" aria-hidden="true"></div>
+                <canvas id="drum" aria-label="Bombo de la tómbola"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btn-undo" class="btn-fair btn-small" title="Devolver la última bola al bombo">↩️</button>
+                <button id="btn-draw" class="btn-draw">🎰 ¡TIRAR!</button>
+                <div class="counter" title="Bolas que han salido">
+                    <span id="count">0</span><small>/</small><span id="total">50</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="booth">
+            <div class="prize-shelf" aria-hidden="true">
+                <div class="mascot perrito" title="Perrito piloto">
+                    <svg viewBox="0 0 200 215">
+                        <path class="scarf-tail" d="M122 150 Q165 138 192 158 Q172 165 188 182 Q156 172 126 168Z" fill="#e63946"/>
+                        <ellipse cx="100" cy="182" rx="52" ry="30" fill="#b86f32"/>
+                        <ellipse cx="100" cy="188" rx="30" ry="18" fill="#f1d3a1"/>
+                        <ellipse cx="72" cy="205" rx="16" ry="8" fill="#a35f28"/>
+                        <ellipse cx="128" cy="205" rx="16" ry="8" fill="#a35f28"/>
+                        <path class="ear-l" d="M52 82 Q20 95 30 150 Q48 152 62 115Z" fill="#7a4520"/>
+                        <path class="ear-r" d="M148 82 Q180 95 170 150 Q152 152 138 115Z" fill="#7a4520"/>
+                        <circle cx="100" cy="102" r="52" fill="#c98a4b"/>
+                        <ellipse cx="123" cy="100" rx="16" ry="14" fill="#a35f28"/>
+                        <ellipse cx="100" cy="129" rx="30" ry="22" fill="#f1d3a1"/>
+                        <ellipse cx="100" cy="116" rx="11" ry="8" fill="#2b1a10"/>
+                        <ellipse cx="96" cy="113" rx="3" ry="2" fill="#fff" opacity=".7"/>
+                        <path class="tongue" d="M94 137 Q100 156 108 137Z" fill="#ff7b9c"/>
+                        <path d="M100 124 L100 132 M100 132 Q90 142 82 134 M100 132 Q110 142 118 134" stroke="#2b1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <circle cx="80" cy="100" r="7" fill="#2b1a10"/><circle cx="82" cy="98" r="2.5" fill="#fff"/>
+                        <circle cx="122" cy="100" r="7" fill="#2b1a10"/><circle cx="124" cy="98" r="2.5" fill="#fff"/>
+                        <path d="M46 94 Q46 40 100 38 Q154 40 154 94 Q150 72 100 68 Q50 72 46 94Z" fill="#5b3418"/>
+                        <path d="M62 58 Q100 32 138 58" stroke="#7a4a26" stroke-width="4" fill="none"/>
+                        <path d="M46 88 Q40 112 52 120 L62 100Z" fill="#5b3418"/>
+                        <path d="M154 88 Q160 112 148 120 L138 100Z" fill="#5b3418"/>
+                        <rect x="48" y="58" width="104" height="8" rx="4" fill="#3a2414"/>
+                        <circle cx="80" cy="62" r="15" fill="#8fd3ff" stroke="#c9a227" stroke-width="5"/>
+                        <circle cx="120" cy="62" r="15" fill="#8fd3ff" stroke="#c9a227" stroke-width="5"/>
+                        <path d="M72 56 L80 52 M112 56 L120 52" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M64 150 Q100 167 136 150 L132 162 Q100 177 68 162Z" fill="#e63946"/>
+                        <circle cx="122" cy="160" r="8" fill="#c1121f"/>
+                    </svg>
+                    <span class="prize-tag">Perrito piloto</span>
+                </div>
+
+                <div class="small-prizes">
+                    <span>🧸</span><span>🎁</span><span>🍭</span><span>🎈</span><span>🪀</span>
+                </div>
+
+                <div class="mascot muneca" title="Muñeca chochona">
+                    <svg viewBox="0 0 200 280">
+                        <defs>
+                            <pattern id="lunares" width="16" height="16" patternUnits="userSpaceOnUse">
+                                <rect width="16" height="16" fill="#e0182d"/>
+                                <circle cx="4" cy="4" r="3" fill="#fff"/>
+                                <circle cx="12" cy="12" r="3" fill="#fff"/>
+                            </pattern>
+                        </defs>
+                        <g class="skirt">
+                            <path d="M18 270 Q40 250 30 228 Q60 240 100 234 Q140 240 170 228 Q160 250 182 270 Q100 286 18 270Z" fill="url(#lunares)" stroke="#9d0b1c" stroke-width="2"/>
+                            <path d="M35 238 Q50 214 45 194 Q75 205 100 200 Q125 205 155 194 Q150 214 165 238 Q100 250 35 238Z" fill="url(#lunares)" stroke="#9d0b1c" stroke-width="2"/>
+                            <path d="M55 205 Q65 180 72 160 L128 160 Q135 180 145 205 Q100 215 55 205Z" fill="url(#lunares)" stroke="#9d0b1c" stroke-width="2"/>
+                        </g>
+                        <path d="M76 162 Q72 120 82 100 L118 100 Q128 120 124 162Z" fill="#e0182d"/>
+                        <path d="M80 102 Q100 132 120 102" stroke="#ffd23f" stroke-width="4" fill="none"/>
+                        <path d="M82 108 Q58 125 76 146" stroke="#f6c9a8" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <g class="arm-up">
+                            <path d="M118 108 Q145 90 150 55" stroke="#f6c9a8" stroke-width="10" fill="none" stroke-linecap="round"/>
+                            <path d="M150 55 L128 30 A30 30 0 0 1 174 28 Z" fill="#ffd23f" stroke="#c98c00" stroke-width="2"/>
+                            <path d="M150 55 L140 26 M150 55 L152 24 M150 55 L164 25" stroke="#c98c00" stroke-width="1.5"/>
+                        </g>
+                        <rect x="93" y="84" width="14" height="18" fill="#f6c9a8"/>
+                        <path d="M80 24 Q100 -4 120 24 Q100 15 80 24Z" fill="#c98c00"/>
+                        <circle cx="100" cy="27" r="14" fill="#1b1b1b"/>
+                        <ellipse cx="100" cy="62" rx="28" ry="30" fill="#f9d5b8"/>
+                        <path d="M70 64 Q66 28 100 28 Q134 28 130 64 Q122 40 100 42 Q78 40 70 64Z" fill="#1b1b1b"/>
+                        <g transform="translate(128 40)">
+                            <circle cx="-7" cy="0" r="7" fill="#ff2d55"/><circle cx="7" cy="0" r="7" fill="#ff2d55"/>
+                            <circle cx="0" cy="-7" r="7" fill="#ff2d55"/><circle cx="0" cy="7" r="7" fill="#ff2d55"/>
+                            <circle cx="0" cy="0" r="5" fill="#ffd23f"/>
+                        </g>
+                        <path d="M84 58 Q89 53 94 58 M106 58 Q111 53 116 58" stroke="#1b1b1b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M84 57 L81 53 M88 54 L87 50 M116 57 L119 53 M112 54 L113 50" stroke="#1b1b1b" stroke-width="1.5"/>
+                        <circle cx="82" cy="70" r="6" fill="#ff8fa3" opacity=".7"/>
+                        <circle cx="118" cy="70" r="6" fill="#ff8fa3" opacity=".7"/>
+                        <path d="M93 76 Q100 72 107 76 Q100 84 93 76Z" fill="#d00030"/>
+                        <circle cx="72" cy="76" r="5" fill="#ffd23f"/><circle cx="128" cy="76" r="5" fill="#ffd23f"/>
+                    </svg>
+                    <span class="prize-tag">Muñeca chochona</span>
+                </div>
+            </div>
+
+            <div class="awning" aria-hidden="true"></div>
+            <div class="booth-body">
+                <div class="board-wrap" id="board-wrap">
+                    <div id="board" class="board"></div>
+                </div>
+                <div class="history">
+                    <span class="history-label">Últimas</span>
+                    <div id="history" class="history-balls"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="reveal" class="reveal" aria-live="polite">
+        <div class="rays" aria-hidden="true"></div>
+        <div id="reveal-text" class="reveal-text"></div>
+    </div>
+    <div id="big-ball" class="big-ball" aria-hidden="true">
+        <div class="ball-body">
+            <div class="ball-face"><span id="big-num">?</span></div>
+        </div>
+    </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div id="toast" class="toast"></div>
+
+    <div id="config-modal" class="modal">
+        <div class="modal-card">
+            <h2>⚙️ Configurar tómbola</h2>
+            <label class="field">
+                Número de bolas en el bombo
+                <input type="number" id="cfg-total" min="5" max="200" step="1">
+            </label>
+            <div class="quick-picks">
+                <button type="button" data-total="25">25</button>
+                <button type="button" data-total="50">50</button>
+                <button type="button" data-total="75">75</button>
+                <button type="button" data-total="90">90</button>
+                <button type="button" data-total="100">100</button>
+            </div>
+            <p class="hint">Al aplicar se empieza una tómbola nueva. Atajo: pulsa <kbd>Espacio</kbd> para tirar.</p>
+            <div class="modal-actions">
+                <button type="button" id="cfg-cancel" class="btn-fair btn-ghost">Cancelar</button>
+                <button type="button" id="cfg-apply" class="btn-fair">🔄 Nueva tómbola</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" src="songs/audiotombola.mp3" loop preload="auto"></audio>
+    <script src="tombola.js"></script>
+</body>
+</html>

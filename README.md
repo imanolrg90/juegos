@@ -28,6 +28,14 @@ Una aplicación web interactiva para jugar bingo musical con 90 números y canci
 4. **Continúa**: Repite los pasos 2-3 para seguir jugando
 5. **Consulta el progreso**: Usa el botón 📋 para ver el listado de canciones
 
+### 🎁 Pongo
+
+Entra en Pongo desde el menú principal. Configura entre 2 y 50 jugadores, cada uno con un regalo numerado; los nombres se guardan en el navegador y pueden modificarse antes de cada partida. Repartid los regalos según el tablero y confirmad que los tenéis.
+
+En cada tirada se elige al azar una persona con regalo cerrado y una acción disponible. Si toca intercambiar, elige a otra persona con regalo cerrado y cambiad físicamente los regalos. Ambos cuentan como participantes del intercambio. Si toca abrir, confirma que el regalo está abierto: ya no se podrá intercambiar. Cada persona debe haber intercambiado al menos una vez; se restringen las aperturas que impedirían cumplir esta regla. La partida termina cuando todos abren su regalo. La partida y los nombres se recuerdan en el mismo navegador; «Nueva partida» permite abandonar la actual y editar los jugadores.
+
+La ruleta, los intercambios y las aperturas tienen efectos de sonido. Se pueden activar o silenciar con el botón «Sonido» de la cabecera.
+
 ## 📁 Estructura de Archivos
 
 ```

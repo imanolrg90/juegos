@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pongo | Sala de Juegos</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pongo.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <a class="back" href="../index.html">← Menú</a>
+            <span class="eyebrow">LA FIESTA DE LOS REGALOS IMPOSIBLES</span>
+            <button id="sound" class="button secondary sound-button" type="button" aria-pressed="true" aria-label="Silenciar efectos de sonido">🔊 Sonido</button>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">🎁 Un regalo horrible, una gran noche</p>
+                <h1>PON<span>GO</span></h1>
+                <p>Ese tesoro que nadie quería... ahora puede ser tuyo.</p>
+            </div>
+            <div class="hero-gift" aria-hidden="true">🎁</div>
+        </section>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <p id="sound-error" class="error" role="status" hidden></p>
+
+        <section id="setup" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ANTES DE EMPEZAR</p>
+                    <h2>¿Quién juega?</h2>
+                    <p>Necesitáis al menos 2 personas y un regalo numerado por persona.</p>
+                </div>
+                <label class="count-field">Jugadores
+                    <input id="player-count" type="number" min="2" max="50" step="1" value="2">
+                </label>
+            </div>
+            <div id="player-inputs" class="player-inputs"></div>
+            <div class="actions">
+                <button id="add-player" class="button secondary" type="button">＋ Añadir jugador</button>
+                <button id="start" class="button primary" type="button">Repartir regalos →</button>
+            </div>
+            <p class="hint">Los nombres se guardan en este navegador para próximas partidas.</p>
+        </section>
+
+        <section id="game" hidden>
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">EL GRAN INTERCAMBIO</p>
+                    <h2 id="game-title"></h2>
+                    <p id="game-description"></p>
+                </div>
+                <button id="reset" class="button secondary" type="button">Nueva partida</button>
+            </div>
+            <div class="game-layout">
+                <section class="panel wheel-panel">
+                    <div class="wheel-wrap" aria-hidden="true">
+                        <div class="pointer"></div>
+                        <div id="wheel" class="wheel"><span>🎁</span></div>
+                    </div>
+                    <div id="turn" class="turn" aria-live="polite"></div>
+                    <button id="ready" class="button primary" type="button">Ya hemos repartido los regalos</button>
+                    <button id="spin" class="button primary" type="button" hidden>🎡 Girar la ruleta</button>
+                    <div id="choices" class="choices" hidden></div>
+                </section>
+                <section class="panel board-panel">
+                    <div class="board-heading">
+                        <div><p class="eyebrow">EL TABLERO</p><h2>Los regalos</h2></div>
+                        <span id="progress" class="progress"></span>
+                    </div>
+                    <div id="board" class="board"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="pongo.js"></script>
+</body>
+</html>
