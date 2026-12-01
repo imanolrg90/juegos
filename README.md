@@ -34,7 +34,7 @@ Entra en Pongo desde el menú principal. Configura entre 2 y 50 jugadores, cada 
 
 En cada tirada se elige al azar una persona con regalo cerrado y una acción disponible. Si toca intercambiar, elige a otra persona con regalo cerrado y cambiad físicamente los regalos. Ambos cuentan como participantes del intercambio. Si toca abrir, confirma que el regalo está abierto: ya no se podrá intercambiar. Cada persona debe haber intercambiado al menos una vez; se restringen las aperturas que impedirían cumplir esta regla. La partida termina cuando todos abren su regalo. La partida y los nombres se recuerdan en el mismo navegador; «Nueva partida» permite abandonar la actual y editar los jugadores.
 
-La ruleta, los intercambios y las aperturas tienen efectos de sonido. Se pueden activar o silenciar con el botón «Sonido» de la cabecera.
+Tras cada giro aparece un aviso con el jugador y la acción; ciérralo para continuar. La ruleta, los intercambios y las aperturas tienen efectos de sonido. Se pueden activar o silenciar con el botón «Sonido» de la cabecera.
 
 ## 📁 Estructura de Archivos
 

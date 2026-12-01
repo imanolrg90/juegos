@@ -6,7 +6,8 @@
     const el = Object.fromEntries([
         'error', 'setup', 'player-count', 'player-inputs', 'add-player', 'start',
         'game', 'game-title', 'game-description', 'reset', 'wheel', 'turn',
-        'ready', 'spin', 'choices', 'progress', 'board', 'sound', 'sound-error'
+        'ready', 'spin', 'choices', 'progress', 'board', 'sound', 'sound-error',
+        'result-dialog', 'result-player', 'result-action', 'result-gift', 'result-icon', 'result-continue'
     ].map((id) => [id, $(id)]));
 
     let state = { names: ['', ''], game: null };
@@ -48,6 +49,8 @@
 
     let audioContext;
     let soundEnabled = true;
+    let revealing = false;
+    let revealTimer;
     const activeSounds = new Set();
 
     function playSound(effect) {
@@ -170,6 +173,26 @@
         return remaining.length !== 1 || remaining[0].swapped;
     }
 
+    function showResult() {
+        const game = state.game;
+        const player = game.players[game.pending.player];
+        const swap = game.pending.action === 'swap';
+        el['result-player'].textContent = player.name;
+        el['result-action'].textContent = swap ? '¡Intercambia tu regalo!' : '¡Abre tu regalo!';
+        el['result-gift'].textContent = `Regalo número ${player.gift}`;
+        el['result-icon'].textContent = swap ? '🔄' : '🎁';
+        el['result-dialog'].showModal();
+    }
+
+    el['result-continue'].addEventListener('click', () => el['result-dialog'].close());
+    el['result-dialog'].addEventListener('close', () => {
+        revealing = false;
+        if (state.game && state.game.pending) {
+            renderGame();
+            el.choices.querySelector('button').focus();
+        }
+    });
+
     function renderGame() {
         const game = state.game;
         document.body.classList.add('game-active');
@@ -191,6 +214,8 @@
             el['game-title'].textContent = '¡Todos los regalos tienen dueño!';
             el['game-description'].textContent = 'La partida ha terminado. ¿Quién se lleva el regalo más lamentable?';
             el.turn.textContent = '🎉 ¡Enhorabuena a todos!';
+        } else if (revealing) {
+            el.turn.textContent = '¡La ruleta está decidiendo!';
         } else {
             el['game-title'].textContent = '¡Que gire la ruleta!';
             el['game-description'].textContent = 'La ruleta elige al jugador y la acción. Cada persona debe intercambiar al menos una vez.';
@@ -308,15 +333,22 @@
         if (active.length > 1) actions.push('swap');
         if (canOpen(player, active)) actions.push('open');
         game.pending = { player: game.players.indexOf(player), action: randomItem(actions) };
+        revealing = true;
         el.wheel.classList.remove('spinning');
         void el.wheel.offsetWidth;
         el.wheel.classList.add('spinning');
         save();
         renderGame();
+        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
+        revealTimer = setTimeout(() => {
+            if (state.game === game && game.pending) showResult();
+        }, delay);
     });
 
     el.reset.addEventListener('click', () => {
         if (state.game.phase !== 'finished' && !confirm('¿Abandonar la partida actual y volver a configurar los jugadores?')) return;
+        clearTimeout(revealTimer);
+        revealing = false;
         state.game = null;
         save();
         document.body.classList.remove('game-active');
@@ -325,6 +357,9 @@
         renderSetup();
     });
 
-    if (state.game) renderGame();
-    else renderSetup();
+    if (state.game) {
+        revealing = !!state.game.pending;
+        renderGame();
+        if (revealing) showResult();
+    } else renderSetup();
 })();
