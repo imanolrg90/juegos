@@ -248,12 +248,22 @@
         '¡Aquí regalamos ilusiones, que el perrito piloto está de oferta!',
         '¡Atención, que esto se pone más emocionante que la final de la Copa del Rey!',
         '¡Uy, uy, uy, que esta tiene pinta de premio gordo!',
-    ];    let lastPhrase = -1;
+    ];
+    let lastPhrase = -1;
 
-    function speak(text, rate = 0.95, pitch = 1.1) {
+    function spanishVoice() {
+        const voices = speechSynthesis.getVoices().filter((voice) => /^es(?:[-_]|$)/i.test(voice.lang));
+        const spainVoices = voices.filter((voice) => /^es[-_]ES\b/i.test(voice.lang));
+        const naturalVoice = (list) => list.find((voice) => /natural|neural|online/i.test(voice.name));
+        return naturalVoice(spainVoices) || spainVoices[0] || naturalVoice(voices) || voices[0] || null;
+    }
+
+    function speak(text, rate = 0.96, pitch = 1) {
         if (state.muted || !('speechSynthesis' in window)) return;
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'es-ES';
+        const voice = spanishVoice();
+        u.lang = voice ? voice.lang : 'es-ES';
+        if (voice) u.voice = voice;
         u.rate = rate;
         u.pitch = pitch;
         speechSynthesis.cancel();
@@ -268,7 +278,7 @@
         let i = randomInt(FAIR_PHRASES.length);
         if (i === lastPhrase) i = (i + 1) % FAIR_PHRASES.length;
         lastPhrase = i;
-        speak(FAIR_PHRASES[i], 1.05, 1.15);
+        speak(FAIR_PHRASES[i], 1, 1.03);
     }
 
     // ---------- Música de fondo ----------

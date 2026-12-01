@@ -1,35 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
     const halloweenToggle = document.getElementById('halloweenToggle');
+    const christmasToggle = document.getElementById('christmasToggle');
     const halloweenNotice = document.getElementById('halloweenNotice');
     const halloweenStorageKey = 'bingoHalloweenMode';
+    const christmasStorageKey = 'bingoChristmasMode';
 
-    function applyHalloweenMode(enabled) {
-        document.body.classList.toggle('halloween-mode', enabled);
-        halloweenToggle.setAttribute('aria-pressed', String(enabled));
-        halloweenToggle.querySelector('.halloween-toggle-state').textContent = enabled ? 'ON' : 'OFF';
+    function applyTheme(theme) {
+        [['halloween', halloweenToggle], ['christmas', christmasToggle]].forEach(([name, toggle]) => {
+            const enabled = theme === name;
+            document.body.classList.toggle(`${name}-mode`, enabled);
+            toggle.setAttribute('aria-pressed', String(enabled));
+            toggle.querySelector('.halloween-toggle-state').textContent = enabled ? 'ON' : 'OFF';
+        });
     }
 
     function reportThemeStorageError(error) {
-        console.warn('No se pudo guardar o recuperar el modo Halloween:', error);
-        halloweenNotice.textContent = 'No se puede recordar el modo Halloween en este navegador. Puedes cambiarlo durante esta visita.';
+        console.warn('No se pudo guardar o recuperar el tema del bingo:', error);
+        halloweenNotice.textContent = 'No se puede recordar el tema en este navegador. Puedes cambiarlo durante esta visita.';
         halloweenNotice.hidden = false;
     }
 
     try {
-        applyHalloweenMode(localStorage.getItem(halloweenStorageKey) === 'true');
+        const christmas = localStorage.getItem(christmasStorageKey) === 'true';
+        applyTheme(christmas ? 'christmas' : localStorage.getItem(halloweenStorageKey) === 'true' ? 'halloween' : 'classic');
     } catch (error) {
         reportThemeStorageError(error);
     }
 
-    halloweenToggle.addEventListener('click', () => {
-        const enabled = !document.body.classList.contains('halloween-mode');
-        applyHalloweenMode(enabled);
-        try {
-            localStorage.setItem(halloweenStorageKey, String(enabled));
-            halloweenNotice.hidden = true;
-        } catch (error) {
-            reportThemeStorageError(error);
-        }
+    [[halloweenToggle, 'halloween'], [christmasToggle, 'christmas']].forEach(([toggle, name]) => {
+        toggle.addEventListener('click', () => {
+            const theme = document.body.classList.contains(`${name}-mode`) ? 'classic' : name;
+            applyTheme(theme);
+            try {
+                localStorage.setItem(halloweenStorageKey, String(theme === 'halloween'));
+                localStorage.setItem(christmasStorageKey, String(theme === 'christmas'));
+                halloweenNotice.hidden = true;
+            } catch (error) {
+                reportThemeStorageError(error);
+            }
+        });
     });
 
     // --- REFERENCIAS DOM ---
@@ -151,16 +160,32 @@ document.addEventListener('DOMContentLoaded', () => {
         gainNode.connect(audioCtx.destination);
 
         oscillator.connect(gainNode);
+        const christmas = document.body.classList.contains('christmas-mode');
         oscillator.type = 'sine';
-        oscillator.frequency.value = final ? 1200 : 800;
-        gainNode.gain.value = 0.1;
+        oscillator.frequency.value = christmas ? (final ? 1318.51 : 1046.5) : (final ? 1200 : 800);
+        if (christmas) {
+            const volume = audioPlayer.muted ? 0 : playbackVolume;
+            gainNode.gain.setValueAtTime(0.12 * volume, now);
+            if (volume > 0) gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+            const overtone = audioCtx.createOscillator();
+            const overtoneGain = audioCtx.createGain();
+            overtone.frequency.value = oscillator.frequency.value * 2.7;
+            overtoneGain.gain.setValueAtTime(0.04 * volume, now);
+            if (volume > 0) overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(audioCtx.destination);
+            overtone.start(now);
+            overtone.stop(now + 0.7);
+        } else {
+            gainNode.gain.value = 0.1;
+        }
 
         oscillator.onended = () => {
             audioCtx.close().catch(error => console.error('Error al cerrar el efecto de audio:', error));
         };
         audioCtx.resume().catch(error => console.error('No se pudo iniciar el sonido de la cuenta atras:', error));
         oscillator.start(now);
-        oscillator.stop(now + duration);
+        oscillator.stop(now + (christmas ? 0.7 : duration));
     }
     const pBtnPlay = document.getElementById('pBtnPlay');
     const pBtnRw = document.getElementById('pBtnRw');
@@ -563,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cell.textContent = i;
             cell.addEventListener('click', () => handleManualClick(i));
             cell.addEventListener('animationend', event => {
-                if (event.animationName === 'halloweenMarkArrival') cell.classList.remove('mark-arrival');
+                if (event.animationName === 'halloweenMarkArrival' || event.animationName === 'christmasMarkArrival') cell.classList.remove('mark-arrival');
             });
             gridContainer.appendChild(cell);
         }
@@ -793,7 +818,8 @@ function playNextSong() {
             if (currentSongObj.specialType === 'conga') {
                 specialMsgContainer.innerHTML = `
                     <div class="party-container conga-mode">
-                        <div class="party-mascot" aria-hidden="true">🧙‍♀️</div>
+                        <div class="party-mascot theme-halloween" aria-hidden="true">🧙‍♀️</div>
+                        <div class="party-mascot theme-christmas" aria-hidden="true">🦌</div>
                         <div class="party-title">
                             <span class="party-classic-icon" aria-hidden="true">🚂</span> ¡¡CONGA!! <span class="party-classic-icon" aria-hidden="true">💃</span>
                         </div>
@@ -807,7 +833,8 @@ function playNextSong() {
             else if (currentSongObj.specialType === 'brindis') {
                 specialMsgContainer.innerHTML = `
                     <div class="party-container brindis-mode">
-                        <div class="party-mascot" aria-hidden="true">👻</div>
+                        <div class="party-mascot theme-halloween" aria-hidden="true">👻</div>
+                        <div class="party-mascot theme-christmas" aria-hidden="true">🎅</div>
                         <div class="party-title">
                             <span class="party-classic-icon" aria-hidden="true">🍾</span> ¡¡BRINDIS!! <span class="party-classic-icon" aria-hidden="true">🥂</span>
                         </div>
@@ -897,9 +924,10 @@ function playNextSong() {
         modalBigNumber.textContent = `#${currentSongObj.number}`;
         const modalNumberRhyme = document.getElementById('modalNumberRhyme');
         if (modalNumberRhyme) {
-            const isHalloween = document.body.classList.contains('halloween-mode');
+            const theme = document.body.classList.contains('christmas-mode') ? 'christmas'
+                : document.body.classList.contains('halloween-mode') ? 'halloween' : 'classic';
             modalNumberRhyme.textContent = typeof getBingoRhyme === 'function'
-                ? getBingoRhyme(currentSongObj.number, isHalloween)
+                ? getBingoRhyme(currentSongObj.number, theme)
                 : '';
         }
         modalBigTitle.textContent = currentSongObj.title;
@@ -951,11 +979,17 @@ function playNextSong() {
     initGrid();
     const creatureLayer = document.querySelector('.board-creatures');
     const boardCreatures = [...creatureLayer.querySelectorAll('.board-creature')];
+    const christmasCreatureLayer = document.querySelector('.christmas-creatures');
+    const christmasCreatures = [...christmasCreatureLayer.querySelectorAll('.christmas-creature')];
 
     function updateCreaturePaths() {
-        if (!document.body.classList.contains('halloween-mode')) return;
+        const halloween = document.body.classList.contains('halloween-mode');
+        const christmas = document.body.classList.contains('christmas-mode');
+        if (!halloween && !christmas) return;
+        const layer = halloween ? creatureLayer : christmasCreatureLayer;
+        const creatures = halloween ? boardCreatures : christmasCreatures;
         const gridRect = gridContainer.getBoundingClientRect();
-        const layerRect = creatureLayer.getBoundingClientRect();
+        const layerRect = layer.getBoundingClientRect();
         const cells = [...gridContainer.children];
         const columns = getComputedStyle(gridContainer).gridTemplateColumns.split(' ').length;
         const rows = cells.filter((cell, index) => index % columns === 0);
@@ -964,7 +998,7 @@ function playNextSong() {
         const gapCenters = rows.slice(0, -1).map((cell, index) =>
             gridRect.top - layerRect.top + (cell.offsetTop + cell.offsetHeight + rows[index + 1].offsetTop) / 2
         );
-        boardCreatures.forEach((creature, index) => {
+        creatures.forEach((creature, index) => {
             const lanes = gapCenters.filter((_, lane) => lane % 2 === index % 2);
             if (index >= 2) lanes.reverse();
             const points = [];
@@ -980,7 +1014,9 @@ function playNextSong() {
 
     const creatureResizeObserver = new ResizeObserver(updateCreaturePaths);
     creatureResizeObserver.observe(gridContainer);
+    creatureResizeObserver.observe(gridContainer.firstElementChild);
     halloweenToggle.addEventListener('click', () => requestAnimationFrame(updateCreaturePaths));
+    christmasToggle.addEventListener('click', () => requestAnimationFrame(updateCreaturePaths));
     loadAndProcessSongs(); 
     restoreGameState();
     loadSponsorFolders()

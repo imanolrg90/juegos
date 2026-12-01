@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="bingo.css">
+    <link rel="stylesheet" href="christmas.css">
     
     
 </head>
@@ -26,17 +27,25 @@
         <div class="halloween-cobweb halloween-cobweb-right"></div>
         <img class="halloween-graveyard" src="../assets/img/halloween-graveyard.svg" alt="">
     </div>
+    <div class="christmas-scene" aria-hidden="true">
+        <div class="christmas-moon"></div>
+        <div class="christmas-snow">
+            <span>❄</span><span>✦</span><span>❄</span><span>❅</span><span>✦</span><span>❄</span>
+            <span>❅</span><span>❄</span><span>✦</span><span>❄</span><span>❅</span><span>✦</span>
+        </div>
+        <div class="christmas-landscape"><span>🌲</span><span>🏠</span><span>🌲</span><span>🌲</span></div>
+    </div>
 
     <div class="container">
         
         <!-- PANEL IZQUIERDO: CONTROLES -->
         <aside class="panel left-panel">
-            <h1 class="header-title"><span class="theme-classic" aria-hidden="true">🎱</span><span class="theme-halloween" aria-hidden="true">🎃</span> Bingo Musical</h1>
+            <h1 class="header-title"><span class="theme-classic" aria-hidden="true">🎱</span><span class="theme-halloween" aria-hidden="true">🎃</span><span class="theme-christmas" aria-hidden="true">🎄</span> Bingo Musical</h1>
 
             <!-- Tarjeta "Ahora Sonando" -->
             <div class="now-playing-card" id="nowPlayingCard">
                 <div class="vinyl-record">
-                    <span style="font-size: 30px;" aria-hidden="true"><span class="theme-classic">🎵</span><span class="theme-halloween">💀</span></span>
+                    <span style="font-size: 30px;" aria-hidden="true"><span class="theme-classic">🎵</span><span class="theme-halloween">💀</span><span class="theme-christmas">🎁</span></span>
                 </div>
                 
                 <p id="currentNumber" class="number-display">--</p>
@@ -131,6 +140,11 @@
                     Modo Halloween
                     <span class="halloween-toggle-state" aria-hidden="true">OFF</span>
                 </button>
+                <button id="christmasToggle" class="btn halloween-toggle christmas-toggle" type="button" aria-pressed="false">
+                    <span aria-hidden="true">🎄</span>
+                    Modo Navidad
+                    <span class="halloween-toggle-state" aria-hidden="true">OFF</span>
+                </button>
             </div>
             <p id="halloweenNotice" class="theme-notice" role="status" hidden></p>
             <div class="haunted-board">
@@ -140,15 +154,24 @@
                     <span class="board-creature board-ghost board-ghost-left"><img src="../assets/img/halloween-ghost.svg" alt=""></span>
                     <span class="board-creature board-ghost board-ghost-right"><img src="../assets/img/halloween-ghost.svg" alt=""></span>
                 </div>
+                <div class="christmas-creatures" aria-hidden="true">
+                    <span class="christmas-creature christmas-santa"><span class="christmas-character">🎅<span class="christmas-runaway-gift">🎁</span></span></span>
+                    <span class="christmas-creature christmas-reindeer"><span class="christmas-character">🦌</span></span>
+                    <span class="christmas-creature christmas-reindeer christmas-reindeer-second"><span class="christmas-character">🦌<span class="christmas-bell">🔔</span></span></span>
+                    <span class="christmas-creature christmas-snowman"><span class="christmas-character">⛄</span></span>
+                </div>
+                <div class="christmas-board-decor" aria-hidden="true">
+                    <span>🎁</span><span>⭐</span><span>🦌</span><span>🎁</span>
+                </div>
                 <div class="haunted-board-crown" aria-hidden="true">
-                    <span></span> El sortilegio de las 90 calabazas <span></span>
+                    <span></span><b class="theme-halloween">El sortilegio de las 90 calabazas</b><b class="theme-christmas">La magia de los 90 deseos</b><span></span>
                 </div>
                 <div class="bingo-grid" id="bingoGrid">
                     <!-- Se genera con JS -->
                 </div>
                 <div class="haunted-board-footer" aria-hidden="true">
                     <span class="board-candle"></span>
-                    <span class="board-inscription">Cada número despierta una sombra</span>
+                    <span class="board-inscription"><span class="theme-halloween">Cada número despierta una sombra</span><span class="theme-christmas">Cada número enciende un deseo</span></span>
                     <span class="board-candle"></span>
                 </div>
             </div>
@@ -206,7 +229,7 @@
 
                         <div id="modalAudioContainer" style="width: 100%; margin-bottom: 20px;"></div>
 
-                        <h2 style="margin-bottom: 10px;"><span class="theme-classic">🎧 ¡ESCUCHA!</span><span class="theme-halloween">🕯️ ¡ESCUCHA SI TE ATREVES!</span></h2>
+                        <h2 style="margin-bottom: 10px;"><span class="theme-classic">🎧 ¡ESCUCHA!</span><span class="theme-halloween">🕯️ ¡ESCUCHA SI TE ATREVES!</span><span class="theme-christmas">🔔 ¡ESCUCHA LA MAGIA!</span></h2>
                         <p style="color: #aaa; margin-bottom: 20px;">¿Qué canción es?</p>
                         
                         <button id="revealResultBtn" class="btn btn-primary" style="width: 100%;">
@@ -217,7 +240,7 @@
 
                 <!-- PASO 2: RESULTADO -->
                 <div id="guessStep2" style="display: none;">
-                    <h3 style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;"><span class="theme-classic">¡Es el número!</span><span class="theme-halloween">¡El número maldito!</span></h3>
+                    <h3 style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;"><span class="theme-classic">¡Es el número!</span><span class="theme-halloween">¡El número maldito!</span><span class="theme-christmas">¡Un número de regalo!</span></h3>
                     
                     <div class="result-number-stage">
                         <div id="modalBigNumber" class="big-result-number">#</div>
