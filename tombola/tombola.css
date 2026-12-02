@@ -119,6 +119,26 @@ body.spinning .bulb { animation-duration: .3s; }
     text-shadow: 0 4px 0 #8a5200, 0 0 22px rgba(255, 210, 63, .7);
 }
 .sign p { font-size: clamp(12px, 1.25vw, 19px); letter-spacing: 2px; text-shadow: 0 2px 0 #000a; }
+.sign .fair-phrase {
+    display: none;
+    position: absolute;
+    inset: 10px 40px;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lilita One', sans-serif;
+    font-size: clamp(16px, 2vw, 30px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+    color: #fff6c2;
+}
+.sign.show-phrase h1 { visibility: hidden; }
+.sign.show-phrase .fair-phrase { display: flex; }
+.fair-phrase.flash { animation: phraseIn .7s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes phraseIn {
+    0% { opacity: 0; transform: scale(.6) translateY(6px); }
+    60% { opacity: 1; transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
 .sign-bulbs { position: absolute; inset: 0; pointer-events: none; }
 .sign-bulbs i {
     position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px;

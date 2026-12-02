@@ -44,6 +44,8 @@
         btnMusicPlay: $('btn-music-play'),
         musicSeek: $('music-seek'),
         musicTime: $('music-time'),
+        fairPhrase: $('fair-phrase'),
+        sign: document.querySelector('.sign'),
     };
 
     // ---------- Utilidades ----------
@@ -251,34 +253,20 @@
     ];
     let lastPhrase = -1;
 
-    function spanishVoice() {
-        const voices = speechSynthesis.getVoices().filter((voice) => /^es(?:[-_]|$)/i.test(voice.lang));
-        const spainVoices = voices.filter((voice) => /^es[-_]ES\b/i.test(voice.lang));
-        const naturalVoice = (list) => list.find((voice) => /natural|neural|online/i.test(voice.name));
-        return naturalVoice(spainVoices) || spainVoices[0] || naturalVoice(voices) || voices[0] || null;
-    }
-
-    function speak(text, rate = 0.96, pitch = 1) {
-        if (state.muted || !('speechSynthesis' in window)) return;
-        const u = new SpeechSynthesisUtterance(text);
-        const voice = spanishVoice();
-        u.lang = voice ? voice.lang : 'es-ES';
-        if (voice) u.voice = voice;
-        u.rate = rate;
-        u.pitch = pitch;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-    }
-
-    function announce(n) {
-        speak(`¡El ${n}!`);
-    }
-
-    function sayFairPhrase() {
+    function showFairPhrase() {
         let i = randomInt(FAIR_PHRASES.length);
         if (i === lastPhrase) i = (i + 1) % FAIR_PHRASES.length;
         lastPhrase = i;
-        speak(FAIR_PHRASES[i], 1, 1.03);
+        const el = els.fairPhrase;
+        el.textContent = FAIR_PHRASES[i];
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+        els.sign.classList.add('show-phrase');
+    }
+
+    function hideFairPhrase() {
+        els.sign.classList.remove('show-phrase');
     }
 
     // ---------- Música de fondo ----------
@@ -981,6 +969,7 @@
         await wait(1600);
 
         stopTension();
+        hideFairPhrase();
         bb.classList.remove('suspense');
         els.bigNum.textContent = n;
         bb.style.setProperty('--c', ballColor(n));
@@ -989,7 +978,6 @@
         els.revealText.textContent = `¡EL ${n}!`;
         Sound.crash();
         Sound.fanfare();
-        announce(n);
         confettiBurst();
         cheerMascots();
 
@@ -1017,7 +1005,7 @@
         busy = true;
         updateUI();
         Sound.init();
-        sayFairPhrase();
+        showFairPhrase();
 
         const n = rem[randomInt(rem.length)];
         const spinMs = 3600 + randomInt(1800);
@@ -1050,6 +1038,7 @@
             Sound.ding();
             syncDrumBalls();
         } finally {
+            hideFairPhrase();
             Music.setDuck(1);
             stopRoll();
             stopScan();
@@ -1122,7 +1111,6 @@
 
     els.btnSound.addEventListener('click', () => {
         state.muted = !state.muted;
-        if (state.muted && 'speechSynthesis' in window) speechSynthesis.cancel();
         saveState();
         Sound.init();
         updateUI();
