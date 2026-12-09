@@ -9,6 +9,8 @@ from functools import wraps
 from urllib.parse import quote
 import math
 from bingo_song_starts import SongNotFoundError, save_song_start
+from bingo_creation import BingoCreator, CreationBusyError
+from bingo_catalog_editor import CatalogChangedError, read_catalog, save_catalog
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 
@@ -770,6 +772,65 @@ def scatter_full_reset():
 # ==========================================
 
 bingo_command_queue = []
+bingo_creator = BingoCreator()
+
+
+@app.route('/api/bingo/catalog', methods=['GET', 'POST'])
+def bingo_catalog():
+    if not session.get('logged_in'):
+        return jsonify({"error": "Inicia sesion para editar songs.js."}), 401
+    catalog_path = os.path.join(app.root_path, 'js', 'songs.js')
+    if request.method == 'POST':
+        if request.headers.get('Origin') and request.headers['Origin'] != request.host_url.rstrip('/'):
+            return jsonify({"error": "Origen no permitido."}), 403
+        if request.content_length and request.content_length > 12500000:
+            return jsonify({"error": "La peticion es demasiado grande."}), 413
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify({"error": "Se esperaba un objeto JSON."}), 400
+    try:
+        if request.method == 'GET':
+            result = read_catalog(catalog_path)
+        else:
+            version = save_catalog(catalog_path, data.get('content'), data.get('version'))
+            result = {"version": version, "backup": "js/songs.js.bak"}
+    except CatalogChangedError as error:
+        return jsonify({"error": str(error)}), 409
+    except UnicodeError:
+        app.logger.exception('El catalogo no contiene texto UTF-8 valido')
+        return jsonify({"error": "songs.js debe contener texto UTF-8 valido."}), 400
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    except OSError:
+        app.logger.exception('No se pudo leer o guardar songs.js')
+        return jsonify({"error": "No se pudo leer o guardar songs.js o su copia. Revisa los permisos."}), 500
+    response = jsonify(result)
+    response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
+@app.route('/api/bingo/creation', methods=['GET', 'POST'])
+def bingo_creation():
+    if not session.get('logged_in'):
+        return jsonify({"error": "Inicia sesion para crear bingos."}), 401
+    if request.method == 'GET':
+        response = jsonify({"job": bingo_creator.snapshot()})
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    if request.headers.get('Origin') and request.headers['Origin'] != request.host_url.rstrip('/'):
+        return jsonify({"error": "Origen no permitido."}), 403
+    if request.content_length and request.content_length > 512000:
+        return jsonify({"error": "La lista es demasiado larga."}), 413
+    try:
+        job = bingo_creator.start(app.root_path, request.get_json(silent=True))
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    except CreationBusyError as error:
+        return jsonify({"error": str(error)}), 409
+    except RuntimeError as error:
+        app.logger.exception('No se pudo iniciar la creacion del bingo')
+        return jsonify({"error": str(error)}), 503
+    return jsonify({"job": job}), 202
 
 @app.route('/api/bingo/song-start', methods=['POST'])
 def bingo_save_song_start():

@@ -88,6 +88,81 @@ Las fotos de patrocinadores, tanto antes de revelar como al pulsar una bola patr
 
 ## 🎵 Personalización
 
+### Crear una lista de bingo desde el navegador
+
+Esta utilidad usa el servidor **Python/Flask** (no el servidor Node ni el HTML abierto directamente).
+Instala el descargador en el mismo Python con el que ejecutas el servidor:
+
+```powershell
+python -m pip install -U yt-dlp
+python app.py
+```
+
+Si aparece «Falta yt-dlp», copia el comando que muestra el error: incluye la ruta exacta
+del Python del servidor. Puedes tener varios Python instalados y que `python`, `py`
+y VS Code usen instalaciones diferentes. Instala el paquete en ese mismo intérprete
+y reinicia el servidor; instalarlo en otro Python no resuelve el error.
+
+También necesitas **FFmpeg** en PATH, o `ffmpeg.exe` y `ffprobe.exe` junto a `app.py`.
+Entra en `http://localhost:5002`, inicia sesión y abre el bingo. Pulsa **Crear bingo**,
+escribe el nombre de la lista y pega las canciones, una por línea, preferiblemente
+`Artista - Título`. Se ignoran líneas vacías, comentarios que empiezan por `#` y duplicados
+exactos. Se admiten hasta 300 canciones; un tablero completo sigue necesitando al menos 90 distintas.
+
+Los MP3 se guardan en `assets/songs/<nombre de la lista>` y se añaden a `js/songs.js`
+sin borrar metadatos ni inicios guardados. La categoría aparece automáticamente en el selector,
+sin reiniciar ni cambiar la partida actual. Los nombres de archivo parten del texto pegado,
+sustituyendo caracteres incompatibles; revisa el audio porque una búsqueda puede elegir otra versión.
+Los cambios del catálogo y los MP3 persisten en disco y puedes incluirlos en tus commits.
+
+La ventana muestra progreso total, descarga de la canción actual y un registro de búsquedas,
+conversión, éxitos y errores. Los avisos técnicos de yt-dlp (como la falta de un runtime JavaScript)
+no aparecen en el registro; los errores de descarga siguen visibles. Ocultarlos no corrige sus causas.
+Se procesa una canción cada vez, con hasta cinco candidatos y una
+segunda búsqueda añadiendo «Audio». Solo descarga contenido que tengas derecho a descargar;
+no se eluden restricciones de acceso. Si una canción falla se continúa con las demás y se informa
+de cuáles faltan. Un MP3 descargado cuyo registro en el catálogo falle no cuenta como éxito:
+al repetir la lista se intenta registrarlo de nuevo.
+
+Se comprueba el **tamaño real del MP3 final**, no la estimación del archivo original:
+se prefiere la primera versión de hasta **10 MB (10.000.000 bytes)**. Si una versión ocupa
+más, se conserva temporalmente como reserva y se prueban los demás candidatos de ambas
+búsquedas, sin descargar dos veces el mismo vídeo. Solo si ninguna versión cumple el límite
+se guarda el primer MP3 mayor que se haya podido descargar (por ejemplo, el de 40 MB).
+El registro muestra el tamaño y avisa cuando se usa esta excepción; no es un límite estricto
+ni se recorta la canción. Durante la búsqueda puede haber descargas temporales mayores de 10 MB.
+Los MP3 que ya existían siguen sin descargarse de nuevo.
+
+Puedes cerrar la ventana o recargar el navegador: al volver a **Crear bingo** se recupera el estado.
+Solo se permite una descarga simultánea por proceso del servidor. No apagues ni reinicies Python
+durante la descarga: el seguimiento es en memoria y se pierde al reiniciar el servidor.
+Para continuar tras un reinicio o reintentar fallos, envía de nuevo el mismo nombre y las mismas
+canciones: los MP3 no vacíos que ya existan con ese nombre no se vuelven a descargar.
+No se identifica por similitud lo que se haya descargado antes con otros nombres.
+Ejecuta esta utilidad con el servidor local de un único proceso, como `python app.py`.
+
+#### Editar songs.js desde Crear bingo
+
+Abre **Crear bingo → Editar songs.js (código completo)**. Se carga el contenido real de
+`js/songs.js`, que puedes modificar y guardar desde el navegador. **Cargar / recargar archivo**
+permite recuperar la última versión; pide confirmación si descarta cambios pendientes.
+El editor avisa antes de abandonar la página con cambios sin guardar. Cerrar la ventana
+o plegar el editor conserva el texto durante esa visita.
+
+Al guardar se hace una comprobación sintáctica básica en el navegador, sin ejecutar el código.
+No se validan las rutas de audio, la estructura de las canciones ni los errores de ejecución:
+es un editor de código, no un editor visual. Conserva la definición de `sourceSongs` y los
+bloques de inicios que quieras mantener. El archivo completo admite hasta 2 MB.
+
+El servidor requiere sesión iniciada, guarda de forma atómica y conserva el contenido anterior
+en `js/songs.js.bak` (excluido de Git y sustituido en cada guardado).
+Se mantienen los saltos de línea originales. Si una descarga, un inicio guardado u otra edición
+ha cambiado el archivo desde que lo cargaste, se rechaza el guardado para no perder esos cambios:
+copia tu texto, recarga el archivo y vuelve a aplicarlos. No se toca ningún MP3.
+La edición afecta al catálogo compartido por los juegos, pero no altera la partida actual;
+recarga la página cuando quieras aplicar el catálogo guardado. Para restaurar la copia,
+detén primero las descargas y copia `js/songs.js.bak` sobre `js/songs.js`.
+
 ### Igualar el volumen de una lista
 
 `tools/normalize_audio.py` normaliza MP3 por sonoridad integrada (no por el pico más alto), con objetivo **−16 LUFS**, pico objetivo **−2 dBTP**, y procesamiento FFmpeg en dos pasadas. Antes de sustituir cada archivo comprueba la salida: sonoridad a menos de 0,5 LU del objetivo, pico real no superior a −1 dBTP y duración conservada con tolerancia de 0,15 segundos. Mantiene las rutas, etiquetas, portadas y puntos de inicio del bingo. La sonoridad media queda igualada; los pasajes suaves y fuertes dentro de una canción pueden seguir variando.

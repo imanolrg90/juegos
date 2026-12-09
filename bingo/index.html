@@ -105,6 +105,7 @@
                 <button id="newGameBtn" class="btn btn-primary" disabled>
                     🎲 Nuevo Bingo
                 </button>
+                <button id="createBingoBtn" class="btn btn-outline" type="button">Crear bingo</button>
                 
                 <button id="nextSongBtn" class="btn btn-success" disabled>
                     ⏭️ Siguiente Canción
@@ -276,10 +277,58 @@
         </div>
     </div>
 </div>
+    <dialog id="createBingoDialog" aria-labelledby="createBingoTitle">
+        <div class="creation-header">
+            <h2 id="createBingoTitle">Crear bingo</h2>
+            <button id="closeCreateBingo" class="btn btn-outline" type="button" aria-label="Cerrar">Cerrar</button>
+        </div>
+        <p>Pega una canción por línea, preferiblemente Artista - Título. Se guardarán en el servidor.
+            Descarga solo contenido que tengas derecho a descargar; no se eluden restricciones de acceso.</p>
+        <p>Se prefieren MP3 de hasta 10 MB. Si ninguna alternativa cumple ese tamaño,
+            se guarda la primera versión mayor disponible y se avisa en el registro.</p>
+        <form id="createBingoForm">
+            <label for="bingoListName">Nombre de la lista</label>
+            <input id="bingoListName" name="name" maxlength="80" required placeholder="Mi bingo de verano">
+            <label for="bingoSongInput">Canciones (hasta 300)</label>
+            <textarea id="bingoSongInput" name="songs" rows="8" required placeholder="Artista - Canción&#10;Otro artista - Otra canción"></textarea>
+            <p>Las líneas vacías y las que empiezan por # se ignoran. Para un tablero completo necesitas al menos 90 canciones distintas.</p>
+            <button id="startCreateBingo" class="btn btn-primary" type="submit">Crear bingo</button>
+        </form>
+        <p id="creationError" role="alert"></p>
+        <button id="refreshCreation" class="btn btn-outline" type="button">Actualizar estado</button>
+        <section id="creationProgress" hidden aria-label="Progreso de descarga">
+            <p id="creationSummary" role="status" aria-live="polite"></p>
+            <label for="creationTotalProgress">Progreso de la lista</label>
+            <progress id="creationTotalProgress" value="0" max="1"></progress>
+            <p id="creationCurrent"></p>
+            <label for="creationSongProgress">Descarga de la canción actual (después se convierte a MP3)</label>
+            <progress id="creationSongProgress" max="100"></progress>
+            <label for="creationLog">Registro de descarga</label>
+            <textarea id="creationLog" readonly rows="9" aria-label="Registro de descarga"></textarea>
+        </section>
+        <p>Puedes cerrar esta ventana: la descarga continúa mientras el servidor siga encendido.</p>
+        <details id="catalogEditor">
+            <summary>Editar songs.js (código completo)</summary>
+            <p>Edita con cuidado: este archivo contiene el catálogo de todos los juegos.
+                Guardar no modifica los MP3 ni cambia la partida actual.
+                Los cambios se aplican al recargar la página.</p>
+            <button id="loadCatalog" class="btn btn-outline" type="button">Cargar / recargar archivo</button>
+            <label for="catalogSource">Contenido de songs.js (máximo 2 MB)</label>
+            <textarea id="catalogSource" rows="18" spellcheck="false" autocapitalize="off" disabled></textarea>
+            <p id="catalogError" role="alert"></p>
+            <p id="catalogNotice" role="status" aria-live="polite"></p>
+            <button id="saveCatalog" class="btn btn-primary" type="button" disabled>Guardar songs.js</button>
+            <p>Antes de sustituirlo se guarda una copia del archivo anterior en js/songs.js.bak.
+                Si el archivo cambia mientras lo editas, no se sobrescribe: podrás copiar tus cambios y recargarlo.</p>
+        </details>
+    </dialog>
+
     <!-- SCRIPTS MANTENIDOS -->
     <script src="../js/songs.js"></script>
     <script src="rhymes.js"></script>
     <script src="app.js"></script>
+    <script src="create-bingo.js"></script>
+    <script src="catalog-editor.js"></script>
 
     <!-- Pequeño script para la animación del vinilo -->
     <script>

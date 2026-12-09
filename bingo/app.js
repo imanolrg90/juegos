@@ -478,6 +478,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- 2. INICIALIZAR SELECTOR DE CATEGORÍAS ---
+    document.addEventListener('bingo-library-updated', event => {
+        const source = typeof ALL_SONGS_DATA !== 'undefined' ? ALL_SONGS_DATA : sourceSongs;
+        const knownFiles = new Set(source.map(song => song.file));
+        const additions = event.detail.filter(song => !knownFiles.has(song.file));
+        if (!additions.length) return;
+        const selected = categorySelect.value;
+        source.push(...additions);
+        loadAndProcessSongs();
+        categorySelect.value = selected;
+    });
+
     function initCategorySelect() {
         if(!categorySelect) return;
         categorySelect.innerHTML = '<option value="all">🔄 Todas las Categorías</option>';

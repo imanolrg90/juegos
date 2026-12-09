@@ -16,6 +16,42 @@
     --text-muted: rgba(255, 255, 255, 0.6);
 }
 
+#createBingoDialog {
+    margin: auto;
+    width: min(720px, calc(100% - 24px));
+    max-height: 90vh;
+    padding: 24px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: var(--dark-bg);
+    color: var(--text-main);
+    overflow-y: auto;
+}
+
+#createBingoDialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+#createBingoDialog p { margin: 12px 0; line-height: 1.5; }
+.creation-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#createBingoForm, #creationProgress:not([hidden]) { display: grid; gap: 10px; margin: 16px 0; }
+#createBingoDialog input, #createBingoDialog textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--text-main);
+    font: inherit;
+}
+#createBingoDialog textarea { resize: vertical; }
+#createBingoDialog progress { width: 100%; height: 20px; accent-color: var(--success); }
+#creationError, #catalogError { color: #ffb4b4; white-space: pre-wrap; overflow-wrap: anywhere; }
+#creationLog, #catalogSource { font-family: monospace !important; font-size: 0.85rem !important; }
+#catalogEditor { margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 16px; }
+#catalogEditor summary { cursor: pointer; font-weight: 700; }
+#catalogEditor label { display: block; margin: 12px 0; }
+#createBingoDialog #catalogSource { white-space: pre; overflow-wrap: normal; }
+
 /* --- 2. RESET & BASE --- */
 * {
     margin: 0;
