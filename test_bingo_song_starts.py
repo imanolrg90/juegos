@@ -146,6 +146,23 @@ class BingoRemoteStateTests(unittest.TestCase):
                 self.assertEqual(self.client.post('/api/bingo/get-command', json=state).status_code, 200)
                 self.assertEqual(self.client.get('/api/bingo/remote-state').get_json()['state'], state)
 
+    def test_publishes_and_validates_revealed_number(self):
+        for result in (None, {'number': 42, 'rhyme': 'La frase del número'},
+                       {'number': 42, 'rhyme': 'La frase del número',
+                        'title': 'Canción', 'artist': 'Artista'}):
+            with self.subTest(result=result):
+                state = {**self.state, 'result': result}
+                self.assertEqual(self.client.post('/api/bingo/get-command', json=state).status_code, 200)
+                self.assertEqual(self.client.get('/api/bingo/remote-state').get_json()['state'], state)
+        for result in ({'number': 0, 'rhyme': 'x'}, {'number': 91, 'rhyme': 'x'},
+                       {'number': True, 'rhyme': 'x'}, {'number': 1, 'rhyme': 3},
+                       {'number': 1, 'rhyme': 'x', 'extra': True},
+                       {'number': 1, 'rhyme': 'x', 'title': 1},
+                       {'number': 1, 'rhyme': 'x', 'artist': None}):
+            with self.subTest(result=result):
+                self.assertEqual(self.client.post('/api/bingo/get-command',
+                                                  json={**self.state, 'result': result}).status_code, 400)
+
 
 if __name__ == '__main__':
     unittest.main()

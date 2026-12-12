@@ -91,6 +91,23 @@
         #saveStartBtn { background: #007f68; }
         #remoteNotice { grid-column: 1 / -1; margin: 0; min-height: 1.2em; font-size: 0.85rem; }
         #remoteNotice[data-error="true"] { color: #ffb3a8; }
+        .remote-result {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.1);
+        }
+        .remote-result-number { font-size: 1.8rem; }
+        .remote-result-details { min-width: 0; overflow-wrap: anywhere; }
+        .remote-result-details p { margin: 0; }
+        .remote-result-details .remote-result-song { margin-top: 4px; }
+        .remote-result-artist { color: #ccc; font-size: 0.9rem; }
+        .remote-result-details p:empty { display: none; }
+        .remote-result[hidden] { display: none; }
 
         .btn-flow {
             grid-column: 1 / -1;
@@ -104,12 +121,28 @@
         .btn-next { background: linear-gradient(135deg, #00b09b, #96c93d); } 
 
         .hidden { display: none !important; }
+
+        @media (max-height: 650px) {
+            .header { padding: 8px; }
+            .grid { gap: 6px; padding: 8px 12px; }
+            .volume-container { padding: 8px 14px; }
+            .timeline-container { padding: 9px 12px; }
+            .btn-flow { min-height: 64px; }
+        }
     </style>
 </head>
 <body>
     <div class="header">📱 CONTROL BINGO</div>
     
     <div class="grid">
+        <div id="remoteResult" class="remote-result" role="status" aria-live="polite" hidden>
+            <strong id="remoteResultNumber" class="remote-result-number"></strong>
+            <div class="remote-result-details">
+                <p id="remoteResultRhyme"></p>
+                <p id="remoteResultTitle" class="remote-result-song"></p>
+                <p id="remoteResultArtist" class="remote-result-artist"></p>
+            </div>
+        </div>
         <button class="btn-seek" onclick="sendCommand('rewind')">⏪ -10s</button>
         <button class="btn-play" onclick="sendCommand('play_pause')">⏯️ Play/Pause</button>
         <button class="btn-seek" onclick="sendCommand('forward')">+10s ⏩</button>
@@ -157,6 +190,11 @@
         const remoteNotice = document.getElementById('remoteNotice');
         const seekToBtn = document.getElementById('seekToBtn');
         const saveStartBtn = document.getElementById('saveStartBtn');
+        const remoteResult = document.getElementById('remoteResult');
+        const remoteResultNumber = document.getElementById('remoteResultNumber');
+        const remoteResultRhyme = document.getElementById('remoteResultRhyme');
+        const remoteResultTitle = document.getElementById('remoteResultTitle');
+        const remoteResultArtist = document.getElementById('remoteResultArtist');
         let playerState = null;
         let stateReceivedAt = 0;
         let dragging = false;
@@ -295,6 +333,16 @@
                     }
                 }
                 const ready = !!playerState && !!playerState.songId;
+                const result = playerState && playerState.result;
+                remoteResult.hidden = !result;
+                [
+                    [remoteResultNumber, result ? `#${result.number}` : ''],
+                    [remoteResultRhyme, result ? result.rhyme : ''],
+                    [remoteResultTitle, result?.title || ''],
+                    [remoteResultArtist, result?.artist || '']
+                ].forEach(([element, text]) => {
+                    if (element.textContent !== text) element.textContent = text;
+                });
                 remoteSeek.disabled = !ready;
                 remoteSeconds.disabled = !ready;
                 seekToBtn.disabled = !ready;
@@ -309,6 +357,7 @@
                 console.error('Error consultando el reproductor:', error);
                 playerState = null;
                 pendingSeek = null;
+                remoteResult.hidden = true;
                 remoteSeek.disabled = remoteSeconds.disabled = seekToBtn.disabled = saveStartBtn.disabled = true;
                 showNotice('No se puede consultar el bingo. Comprueba la conexión.', true);
             } finally {

@@ -947,18 +947,29 @@ def bingo_get_command():
     global bingo_remote_state, bingo_remote_state_time
     if request.method == 'POST':
         state = request.get_json(silent=True)
-        if not isinstance(state, dict) or set(state) != {
-            'songId', 'position', 'duration', 'paused', 'canSave', 'saveResult'
-        }:
+        required_fields = {'songId', 'position', 'duration', 'paused', 'canSave', 'saveResult'}
+        if not isinstance(state, dict) or not required_fields <= state.keys() or state.keys() - required_fields - {'result'}:
             return jsonify({"error": "Estado del reproductor no válido."}), 400
         song_id = state['songId']
         numbers = (state['position'], state['duration'])
         result = state['saveResult']
+        bingo_result = state.get('result')
         if (
             (song_id is not None and (not isinstance(song_id, str) or not 1 <= len(song_id) <= 100))
             or any(isinstance(value, bool) or not isinstance(value, (int, float))
                    or not math.isfinite(value) or value < 0 for value in numbers)
             or not isinstance(state['paused'], bool) or not isinstance(state['canSave'], bool)
+            or (bingo_result is not None and (
+                not isinstance(bingo_result, dict)
+                or not {'number', 'rhyme'} <= bingo_result.keys()
+                or bingo_result.keys() - {'number', 'rhyme', 'title', 'artist'}
+                or isinstance(bingo_result.get('number'), bool)
+                or not isinstance(bingo_result.get('number'), int)
+                or not 1 <= bingo_result['number'] <= 90
+                or not isinstance(bingo_result.get('rhyme'), str) or len(bingo_result['rhyme']) > 500
+                or not isinstance(bingo_result.get('title', ''), str)
+                or not isinstance(bingo_result.get('artist', ''), str)
+            ))
             or (result is not None and (
                 not isinstance(result, dict)
                 or not isinstance(result.get('id'), str) or not 1 <= len(result['id']) <= 100

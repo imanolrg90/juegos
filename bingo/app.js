@@ -943,17 +943,17 @@ function playNextSong() {
         }, 1000); 
     }
 
+    function numberRhyme(number) {
+        const theme = document.body.classList.contains('christmas-mode') ? 'christmas'
+            : document.body.classList.contains('halloween-mode') ? 'halloween' : 'classic';
+        return typeof getBingoRhyme === 'function' ? getBingoRhyme(number, theme) : '';
+    }
+
     function showResultInModal() {
         if (!currentSongObj) return;
         modalBigNumber.textContent = `#${currentSongObj.number}`;
         const modalNumberRhyme = document.getElementById('modalNumberRhyme');
-        if (modalNumberRhyme) {
-            const theme = document.body.classList.contains('christmas-mode') ? 'christmas'
-                : document.body.classList.contains('halloween-mode') ? 'halloween' : 'classic';
-            modalNumberRhyme.textContent = typeof getBingoRhyme === 'function'
-                ? getBingoRhyme(currentSongObj.number, theme)
-                : '';
-        }
+        if (modalNumberRhyme) modalNumberRhyme.textContent = numberRhyme(currentSongObj.number);
         modalBigTitle.textContent = currentSongObj.title;
         if(modalBigArtist) modalBigArtist.textContent = currentSongObj.artist || "";
         
@@ -1155,13 +1155,26 @@ function playNextSong() {
         remotePollInFlight = true;
         const ready = !!loadedSong && audioPlayer.readyState >= 1
             && Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0;
+        const guessing = guessModal.style.display === 'flex';
+        const revealed = guessing && guessStep2.style.display === 'block' && currentSongObj;
+        const result = revealed
+            ? { number: currentSongObj.number, rhyme: document.getElementById('modalNumberRhyme').textContent }
+            : !guessing && lastMarkedNumber !== null
+                ? { number: lastMarkedNumber, rhyme: numberRhyme(lastMarkedNumber) }
+                : null;
+        if (result) {
+            const song = revealed ? currentSongObj : currentPlaylist.find(item => item.number === result.number);
+            result.title = song?.title || '';
+            result.artist = song?.artist || '';
+        }
         const state = {
             songId: ready ? `${remoteSessionId}-${remoteSongNumber}` : null,
             position: ready ? audioPlayer.currentTime : 0,
             duration: ready ? audioPlayer.duration : 0,
             paused: audioPlayer.paused,
             canSave: ready && !saveSongStartBtn.disabled,
-            saveResult: remoteSaveResult
+            saveResult: remoteSaveResult,
+            result
         };
         fetch('/api/bingo/get-command', {
             method: 'POST',
