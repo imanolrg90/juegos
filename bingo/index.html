@@ -105,7 +105,7 @@
                 <button id="newGameBtn" class="btn btn-primary" disabled>
                     🎲 Nuevo Bingo
                 </button>
-                <button id="createBingoBtn" class="btn btn-outline" type="button">Crear bingo</button>
+                <button id="maintenanceBtn" class="btn btn-outline" type="button">Mantenimiento de bingos</button>
                 
                 <button id="nextSongBtn" class="btn btn-success" disabled>
                     ⏭️ Siguiente Canción
@@ -277,6 +277,56 @@
         </div>
     </div>
 </div>
+    <dialog id="maintenanceDialog" aria-labelledby="maintenanceTitle">
+        <div class="creation-header">
+            <h2 id="maintenanceTitle">Mantenimiento de bingos</h2>
+            <button id="closeMaintenance" class="btn btn-outline" type="button">Cerrar</button>
+        </div>
+        <p>Los cambios afectan a los archivos compartidos y pueden interrumpir una partida en curso.
+            Al borrar se guardan en la papelera; las canciones y sus inicios se sincronizan con el catálogo.
+            Recarga el bingo para aplicar los cambios.</p>
+        <div class="maintenance-actions">
+            <button id="createBingoBtn" class="btn btn-primary" type="button">Crear bingo</button>
+            <button id="openCatalogEditor" class="btn btn-outline" type="button">Editar songs.js</button>
+        </div>
+        <label for="maintenanceKind">Gestionar</label>
+        <select id="maintenanceKind" class="category-select">
+            <option value="songs">Canciones</option>
+            <option value="sponsors">Patrocinadores</option>
+        </select>
+        <div class="maintenance-actions">
+            <button id="createFolder" class="btn btn-outline" type="button">Crear carpeta</button>
+            <button id="refreshMaintenance" class="btn btn-outline" type="button">Actualizar</button>
+        </div>
+        <label for="maintenanceFolder">Carpeta</label>
+        <select id="maintenanceFolder" class="category-select"></select>
+        <div class="maintenance-actions">
+            <button id="renameFolder" class="btn btn-outline" type="button">Renombrar carpeta</button>
+            <button id="deleteFolder" class="btn btn-outline" type="button">Enviar carpeta a papelera</button>
+        </div>
+        <form id="maintenanceUpload">
+            <label for="maintenanceFile">Subir archivos nuevos (hasta 90 archivos, máximo 50 MB cada uno)</label>
+            <input id="maintenanceFile" type="file" multiple required>
+            <button class="btn btn-primary" type="submit">Subir archivos</button>
+        </form>
+        <p id="maintenanceError" role="alert"></p>
+        <p id="maintenanceNotice" role="status" aria-live="polite"></p>
+        <dialog id="maintenancePreview" aria-labelledby="maintenancePreviewName">
+            <div class="creation-header">
+                <h3 id="maintenancePreviewName">Escuchar canción</h3>
+                <button id="closeMaintenancePreview" class="btn btn-outline" type="button" autofocus>Cerrar</button>
+            </div>
+            <audio id="maintenanceAudio" controls preload="none" aria-label="Reproductor de canción"></audio>
+            <button id="maintenanceSkipForward" class="btn btn-outline" type="button" disabled>Avanzar 10 segundos</button>
+            <p id="maintenanceAudioError" role="alert"></p>
+        </dialog>
+        <h3>Archivos</h3>
+        <div id="maintenanceFiles"></div>
+        <h3>Papelera recuperable</h3>
+        <p>Para restaurar, la ruta original debe estar libre. Las versiones sustituidas también se guardan aquí.</p>
+        <div id="maintenanceTrash"></div>
+        <input id="replacementFile" type="file" hidden>
+    </dialog>
     <dialog id="createBingoDialog" aria-labelledby="createBingoTitle">
         <div class="creation-header">
             <h2 id="createBingoTitle">Crear bingo</h2>
@@ -329,6 +379,7 @@
     <script src="app.js"></script>
     <script src="create-bingo.js"></script>
     <script src="catalog-editor.js"></script>
+    <script src="maintenance.js"></script>
 
     <!-- Pequeño script para la animación del vinilo -->
     <script>

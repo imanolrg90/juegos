@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('createBingoBtn').addEventListener('click', () => {
+        document.getElementById('maintenanceDialog').close();
         dialog.showModal();
         refresh();
     });

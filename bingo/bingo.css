@@ -16,7 +16,7 @@
     --text-muted: rgba(255, 255, 255, 0.6);
 }
 
-#createBingoDialog {
+#createBingoDialog, #maintenanceDialog {
     margin: auto;
     width: min(720px, calc(100% - 24px));
     max-height: 90vh;
@@ -28,8 +28,8 @@
     overflow-y: auto;
 }
 
-#createBingoDialog::backdrop { background: rgba(0, 0, 0, 0.75); }
-#createBingoDialog p { margin: 12px 0; line-height: 1.5; }
+#createBingoDialog::backdrop, #maintenanceDialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+#createBingoDialog p, #maintenanceDialog p { margin: 12px 0; line-height: 1.5; }
 .creation-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #createBingoForm, #creationProgress:not([hidden]) { display: grid; gap: 10px; margin: 16px 0; }
 #createBingoDialog input, #createBingoDialog textarea {
@@ -51,6 +51,31 @@
 #catalogEditor summary { cursor: pointer; font-weight: 700; }
 #catalogEditor label { display: block; margin: 12px 0; }
 #createBingoDialog #catalogSource { white-space: pre; overflow-wrap: normal; }
+#maintenanceDialog label { display: block; margin: 12px 0 6px; }
+#maintenanceDialog select { width: 100%; }
+#maintenanceDialog h3 { margin-top: 20px; }
+.maintenance-actions, .maintenance-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.maintenance-row { padding: 8px 0; border-bottom: 1px solid var(--glass-border); }
+.maintenance-row span { flex: 1 1 220px; overflow-wrap: anywhere; }
+.maintenance-thumbnail { width: 64px; height: 64px; object-fit: contain; border-radius: 6px; background: rgba(0, 0, 0, 0.25); }
+.maintenance-row .btn { padding: 7px 10px; font-size: 0.85rem; }
+#maintenanceError { color: #ffb4b4; white-space: pre-wrap; overflow-wrap: anywhere; }
+#maintenanceAudioError { color: #ffb4b4; overflow-wrap: anywhere; }
+#maintenancePreview {
+    margin: auto;
+    width: min(460px, calc(100% - 24px));
+    max-height: 90vh;
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: var(--dark-bg);
+    color: var(--text-main);
+}
+#maintenancePreview::backdrop { background: rgba(0, 0, 0, 0.75); }
+#maintenancePreview h3 { margin: 0; overflow-wrap: anywhere; }
+#maintenancePreview .creation-header { margin-bottom: 16px; }
+#maintenanceAudio { display: block; width: min(100%, 400px); margin-bottom: 8px; }
 
 /* --- 2. RESET & BASE --- */
 * {

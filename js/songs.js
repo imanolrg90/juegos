@@ -1099,97 +1099,97 @@ const sourceSongs = [
   { file: "Halloween/Wednesday Addams - Paint It Black (Full Version) ｜ Wednesday Soundtrack.mp3", title: "Paint It Black (Cello Version)", artist: "Danny Elfman", year: 2022, decade: "20s" },
   { file: "Halloween/Wojciech Kilar - Vampire Hunters ｜ Bram Stoker's Dracula (Original Motion Picture Soundtrack).mp3", title: "Vampires Hunters", artist: "Wojciech Kilar", year: 1992, decade: "90s" },
   { file: "Halloween/Zoé - Labios Rotos (MTV Unplugged).mp3", title: "Labios Rotos", artist: "Zoé", year: 2011, decade: "10s" },
-  { file: "Halloween/twenty one pilots： Heathens (from Suicide Squad： The Album).mp3", title: "Heathens", artist: "Twenty One Pilots", year: 2016, decade: "10s" }
+  { file: "Halloween/twenty one pilots： Heathens (from Suicide Squad： The Album).mp3", title: "Heathens", artist: "Twenty One Pilots", year: 2016, decade: "10s" },
   
+  { file: "Bandas Sonoras/El Equipo A - The A-Team Theme.mp3", title: "The A-Team Theme", artist: "El Equipo A", year: 1983, decade: "80s" },
+  { file: "Bandas Sonoras/MacGyver - MacGyver Theme.mp3", title: "MacGyver Theme", artist: "MacGyver", year: 1985, decade: "80s" },
+  { file: "Bandas Sonoras/El Coche Fantástico - Knight Rider Theme.mp3", title: "Knight Rider Theme", artist: "El Coche Fantástico", year: 1982, decade: "80s" },
+  { file: "Bandas Sonoras/Dallas - Dallas Theme.mp3", title: "Dallas Theme", artist: "Dallas", year: 1978, decade: "70s" },
+  { file: "Bandas Sonoras/La que se avecina - La que se avecina.mp3", title: "La que se avecina", artist: "La que se avecina", year: 2007, decade: "00s" },
+  { file: "Bandas Sonoras/Un paso adelante - Sintonía Un paso adelante.mp3", title: "Sintonía Un paso adelante", artist: "Un paso adelante", year: 2002, decade: "00s" },
+  { file: "Bandas Sonoras/Friends - I'll Be There for You.mp3", title: "I'll Be There for You", artist: "Friends", year: 1995, decade: "90s" },
+  { file: "Bandas Sonoras/Los Simpsons - The Simpsons Theme.mp3", title: "The Simpsons Theme", artist: "Los Simpsons", year: 1989, decade: "80s" },
+  { file: "Bandas Sonoras/Expediente X - The X-Files Theme.mp3", title: "The X-Files Theme", artist: "Expediente X", year: 1993, decade: "90s" },
+  { file: "Bandas Sonoras/Aquí no hay quien viva.mp3", title: "Que bolá", artist: "Aquí no hay quien viva", year: 2003, decade: "00s" },
+  { file: "Bandas Sonoras/Juego de Tronos - Main Title Theme.mp3", title: "Main Title Theme", artist: "Juego de Tronos", year: 2011, decade: "10s" },
+  { file: "Bandas Sonoras/La Casa de Papel - Bella Ciao.mp3", title: "Bella Ciao", artist: "La Casa de Papel", year: 2017, decade: "10s" },
+  { file: "Bandas Sonoras/Stranger Things - Stranger Things Theme.mp3", title: "Stranger Things Theme", artist: "Stranger Things", year: 2016, decade: "10s" },
+  { file: "Bandas Sonoras/Médico de Familia - Médico de Familia.mp3", title: "Médico de Familia", artist: "Médico de Familia", year: 1995, decade: "90s" },
+  { file: "Bandas Sonoras/Farmacia de Guardia - Sintonía Principal.mp3", title: "Sintonía Principal", artist: "Farmacia de Guardia", year: 1991, decade: "90s" },
+  { file: "Bandas Sonoras/Verano Azul - Sintonía Principal.mp3", title: "Sintonía Principal", artist: "Verano Azul", year: 1981, decade: "80s" },
+  { file: "Bandas Sonoras/Cuéntame cómo pasó - Cuéntame.mp3", title: "Cuéntame", artist: "Cuéntame cómo pasó", year: 2001, decade: "00s" },
+  { file: "Bandas Sonoras/Física o Química - Física o Química.mp3", title: "Física o Química", artist: "Física o Química", year: 2008, decade: "00s" },
+  { file: "Bandas Sonoras/Compañeros - Compañeros.mp3", title: "Compañeros", artist: "Compañeros", year: 1998, decade: "90s" },
+  { file: "Bandas Sonoras/Ana y los Siete - Ana y los Siete.mp3", title: "Ana y los Siete", artist: "Ana y los Siete", year: 2002, decade: "00s" },
+  { file: "Bandas Sonoras/Los Serrano - 1 más 1 son 7.mp3", title: "1 más 1 son 7", artist: "Los Serrano", year: 2003, decade: "00s" },
+  { file: "Bandas Sonoras/El Príncipe de Bel-Air - Sintonía Principal Español.mp3", title: "Sintonía Principal Español", artist: "El Príncipe de Bel-Air", year: 1990, decade: "90s" },
+  { file: "Bandas Sonoras/Manos a la Obra - Manos a la Obra.mp3", title: "Manos a la Obra", artist: "Manos a la Obra", year: 1998, decade: "90s" },
+  { file: "Bandas Sonoras/7 vidas - 7 vidas.mp3", title: "7 vidas", artist: "7 vidas", year: 1999, decade: "90s" },
+  { file: "Bandas Sonoras/Los hombres de Paco - Nada que perder.mp3", title: "Nada que perder", artist: "Los hombres de Paco", year: 2005, decade: "00s" },
+  { file: "Bandas Sonoras/Aída - Aída Theme.mp3", title: "Aída Theme", artist: "Aída", year: 2005, decade: "00s" },
+  { file: "Bandas Sonoras/Al salir de clase - Al salir de clase.mp3", title: "Al salir de clase", artist: "Al salir de clase", year: 1997, decade: "90s" },
+  { file: "Bandas Sonoras/Heidi - Abuelito dime tú.mp3", title: "Abuelito dime tú", artist: "Heidi", year: 1974, decade: "70s" },
+  { file: "Bandas Sonoras/Marco - No te vayas mamá.mp3", title: "No te vayas mamá", artist: "Marco", year: 1976, decade: "70s" },
+  { file: "Bandas Sonoras/Mazinger Z - Mazinger Z.mp3", title: "Mazinger Z", artist: "Mazinger Z", year: 1972, decade: "70s" },
+  { file: "Bandas Sonoras/Willy Fog - La vuelta al mundo de Willy Fog.mp3", title: "La vuelta al mundo de Willy Fog", artist: "Willy Fog", year: 1984, decade: "80s" },
+  { file: "Bandas Sonoras/David el Gnomo - David el Gnomo.mp3", title: "David el Gnomo", artist: "David el Gnomo", year: 1985, decade: "80s" },
+  { file: "Bandas Sonoras/Dartacán y los Tres Mosqueperros - Eran uno, dos y tres.mp3", title: "Eran uno, dos y tres", artist: "Dartacán y los Tres Mosqueperros", year: 1981, decade: "80s" },
+  { file: "Bandas Sonoras/Érase una vez... el hombre - Érase una vez el hombre.mp3", title: "Érase una vez el hombre", artist: "Érase una vez... el hombre", year: 1978, decade: "70s" },
+  { file: "Bandas Sonoras/Oliver y Benji - Campeones.mp3", title: "Campeones", artist: "Oliver y Benji", year: 1983, decade: "80s" },
+  { file: "Bandas Sonoras/Dragon Ball - Songoku y sus amigos.mp3", title: "Songoku y sus amigos", artist: "Dragon Ball", year: 1986, decade: "80s" },
+  { file: "Bandas Sonoras/Los Picapiedra - Meet The Flintstones.mp3", title: "Meet The Flintstones", artist: "Los Picapiedra", year: 1960, decade: "60s" },
+  { file: "Bandas Sonoras/Los Supersónicos - The Jetsons Theme.mp3", title: "The Jetsons Theme", artist: "Los Supersónicos", year: 1962, decade: "60s" },
+  { file: "Bandas Sonoras/Inspector Gadget - Inspector Gadget Theme.mp3", title: "Inspector Gadget Theme", artist: "Inspector Gadget", year: 1983, decade: "80s" },
+  { file: "Bandas Sonoras/Pokémon - Hazte con todos.mp3", title: "Hazte con todos", artist: "Pokémon", year: 1997, decade: "90s" },
+  { file: "Bandas Sonoras/Shin Chan - Shin Chan.mp3", title: "Shin Chan", artist: "Shin Chan", year: 1992, decade: "90s" },
+  { file: "Bandas Sonoras/Doraemon - Doraemon.mp3", title: "Doraemon", artist: "Doraemon", year: 1979, decade: "70s" },
+  { file: "Bandas Sonoras/Los Fruittis - Somos los Fruittis.mp3", title: "Somos los Fruittis", artist: "Los Fruittis", year: 1990, decade: "90s" },
+  { file: "Bandas Sonoras/La Abeja Maya - La Abeja Maya.mp3", title: "La Abeja Maya", artist: "La Abeja Maya", year: 1975, decade: "70s" },
+  { file: "Bandas Sonoras/Star Wars - Main Title.mp3", title: "Main Title", artist: "Star Wars", year: 1977, decade: "70s" },
+  { file: "Bandas Sonoras/Indiana Jones - Raiders March.mp3", title: "Raiders March", artist: "Indiana Jones", year: 1981, decade: "80s" },
+  { file: "Bandas Sonoras/Superman - Superman Main Theme.mp3", title: "Superman Main Theme", artist: "Superman", year: 1978, decade: "70s" },
+  { file: "Bandas Sonoras/Rocky - Gonna Fly Now.mp3", title: "Gonna Fly Now", artist: "Rocky", year: 1976, decade: "70s" },
+  { file: "Bandas Sonoras/Regreso al Futuro - Back to the Future Theme.mp3", title: "Back to the Future Theme", artist: "Regreso al Futuro", year: 1985, decade: "80s" },
+  { file: "Bandas Sonoras/James Bond - James Bond Theme.mp3", title: "James Bond Theme", artist: "James Bond", year: 1962, decade: "60s" },
+  { file: "Bandas Sonoras/Ghostbusters - Ghostbusters.mp3", title: "Ghostbusters", artist: "Ghostbusters", year: 1984, decade: "80s" },
+  { file: "Bandas Sonoras/Grease - You're The One That I Want.mp3", title: "You're The One That I Want", artist: "Grease", year: 1978, decade: "70s" },
+  { file: "Bandas Sonoras/Dirty Dancing - (I've Had) The Time of My Life.mp3", title: "(I've Had) The Time of My Life", artist: "Dirty Dancing", year: 1987, decade: "80s" },
+  { file: "Bandas Sonoras/Flashdance - What a Feeling.mp3", title: "What a Feeling", artist: "Flashdance", year: 1983, decade: "80s" },
+  { file: "Bandas Sonoras/La Historia Interminable - The NeverEnding Story.mp3", title: "The NeverEnding Story", artist: "La Historia Interminable", year: 1984, decade: "80s" },
+  { file: "Bandas Sonoras/Parque Jurásico - Jurassic Park Theme.mp3", title: "Jurassic Park Theme", artist: "Parque Jurásico", year: 1993, decade: "90s" },
+  { file: "Bandas Sonoras/Titanic - My Heart Will Go On.mp3", title: "My Heart Will Go On", artist: "Titanic", year: 1997, decade: "90s" },
+  { file: "Bandas Sonoras/Misión Imposible - Mission Impossible Theme.mp3", title: "Mission Impossible Theme", artist: "Misión Imposible", year: 1966, decade: "60s" },
+  { file: "Bandas Sonoras/El Guardaespaldas - I Will Always Love You.mp3", title: "I Will Always Love You", artist: "El Guardaespaldas", year: 1992, decade: "90s" },
+  { file: "Bandas Sonoras/Pretty Woman - Oh Pretty Woman.mp3", title: "Oh Pretty Woman", artist: "Pretty Woman", year: 1990, decade: "90s" },
+  { file: "Bandas Sonoras/Fiebre del Sábado Noche - Stayin' Alive.mp3", title: "Stayin' Alive", artist: "Fiebre del Sábado Noche", year: 1977, decade: "70s" },
+  { file: "Bandas Sonoras/Torrente - Apatrullando la ciudad.mp3", title: "Apatrullando la ciudad", artist: "Torrente", year: 1998, decade: "90s" },
+  { file: "Bandas Sonoras/El Rey León - Hakuna Matata.mp3", title: "Hakuna Matata", artist: "El Rey León", year: 1994, decade: "90s" },
+  { file: "Bandas Sonoras/La Bella y la Bestia - Beauty and the Beast.mp3", title: "Beauty and the Beast", artist: "La Bella y la Bestia", year: 1991, decade: "90s" },
+  { file: "Bandas Sonoras/La Sirenita - Bajo el Mar.mp3", title: "Bajo el Mar", artist: "La Sirenita", year: 1989, decade: "80s" },
+  { file: "Bandas Sonoras/Frozen - Suéltalo.mp3", title: "Suéltalo", artist: "Frozen", year: 2013, decade: "10s" },
+  { file: "Bandas Sonoras/Coco - Recuérdame.mp3", title: "Recuérdame", artist: "Coco", year: 2017, decade: "10s" },
+  { file: "Bandas Sonoras/Toy Story - Hay un amigo en mí.mp3", title: "Hay un amigo en mí", artist: "Toy Story", year: 1995, decade: "90s" },
+  { file: "Bandas Sonoras/Mary Poppins - Supercalifragilisticoespialidoso.mp3", title: "Supercalifragilisticoespialidoso", artist: "Mary Poppins", year: 1964, decade: "60s" },
+  { file: "Bandas Sonoras/Harry Potter - Hedwig's Theme.mp3", title: "Hedwig's Theme", artist: "Harry Potter", year: 2001, decade: "00s" },
+  { file: "Bandas Sonoras/Piratas del Caribe - He's a Pirate.mp3", title: "He's a Pirate", artist: "Piratas del Caribe", year: 2003, decade: "00s" },
+  { file: "Bandas Sonoras/Tadeo Jones - Te voy a esperar.mp3", title: "Te voy a esperar", artist: "Tadeo Jones", year: 2012, decade: "10s" },
+  { file: "Bandas Sonoras/Mamma Mia! - Mamma Mia.mp3", title: "Mamma Mia", artist: "Mamma Mia!", year: 2008, decade: "00s" },
+  { file: "Bandas Sonoras/Footloose - Footloose.mp3", title: "Footloose", artist: "Footloose", year: 1984, decade: "80s" },
+  { file: "Bandas Sonoras/Fame - Fame.mp3", title: "Fame", artist: "Fame", year: 1980, decade: "80s" },
+  { file: "Bandas Sonoras/La Pantera Rosa - The Pink Panther Theme.mp3", title: "The Pink Panther Theme", artist: "La Pantera Rosa", year: 1963, decade: "60s" },
+  { file: "Bandas Sonoras/Saturday Night Fever - Night Fever.mp3", title: "Night Fever", artist: "Saturday Night Fever", year: 1977, decade: "70s" },
+  { file: "Bandas Sonoras/Pulp Fiction - Misirlou.mp3", title: "Misirlou", artist: "Pulp Fiction", year: 1994, decade: "90s" },
+  { file: "Bandas Sonoras/Grand Prix - Sintonía Grand Prix.mp3", title: "Sintonía Grand Prix", artist: "Grand Prix", year: 1995, decade: "90s" },
+  { file: "Bandas Sonoras/Cine de Barrio - Sintonía Cine de Barrio.mp3", title: "Sintonía Cine de Barrio", artist: "Cine de Barrio", year: 1995, decade: "90s" },
+  { file: "Bandas Sonoras/Operación Triunfo - Sintonía Principal.mp3", title: "Sintonía Principal", artist: "Operación Triunfo", year: 2001, decade: "00s" },
+  { file: "Bandas Sonoras/Un, dos, tres - Sintonía Un, dos, tres.mp3", title: "Sintonía Un, dos, tres", artist: "Un, dos, tres", year: 1972, decade: "70s" },
+  { file: "Bandas Sonoras/Pasapalabra - Sintonía Pasapalabra.mp3", title: "Sintonía Pasapalabra", artist: "Pasapalabra", year: 2000, decade: "00s" },
+  { file: "Bandas Sonoras/El Precio Justo - Sintonía El Precio Justo.mp3", title: "Sintonía El Precio Justo", artist: "El Precio Justo", year: 1988, decade: "80s" },
+  { file: "Bandas Sonoras/La Bola de Cristal - Abracadabra.mp3", title: "Abracadabra", artist: "La Bola de Cristal", year: 1984, decade: "80s" },
+  { file: "Bandas Sonoras/La Ruleta de la Suerte - Sintonía La Ruleta de la Suerte.mp3", title: "Sintonía La Ruleta de la Suerte", artist: "La Ruleta de la Suerte", year: 1990, decade: "90s" },
+  { file: "Bandas Sonoras/¿Quién quiere ser millonario_ - Main Theme.mp3", title: "Main Theme", artist: "¿Quién quiere ser millonario?", year: 1999, decade: "90s" },
+  { file: "Bandas Sonoras/El Hormiguero - Sintonía El Hormiguero.mp3", title: "Sintonía El Hormiguero", artist: "El Hormiguero", year: 2006, decade: "00s" },
+  { file: "Bandas Sonoras/Barrio Sésamo - Barrio Sésamo.mp3", title: "Barrio Sésamo", artist: "Barrio Sésamo", year: 1979, decade: "70s" },
+  { file: "Bandas Sonoras/Crónicas Marcianas - Sintonía Crónicas Marcianas.mp3", title: "Sintonía Crónicas Marcianas", artist: "Crónicas Marcianas", year: 1997, decade: "90s" }
 ];
 
-sourceSongs.push({ file: "Bandas Sonoras/El Equipo A - The A-Team Theme.mp3", title: "The A-Team Theme", artist: "El Equipo A" });
-sourceSongs.push({ file: "Bandas Sonoras/MacGyver - MacGyver Theme.mp3", title: "MacGyver Theme", artist: "MacGyver" });
-sourceSongs.push({ file: "Bandas Sonoras/El Coche Fant\u00e1stico - Knight Rider Theme.mp3", title: "Knight Rider Theme", artist: "El Coche Fant\u00e1stico" });
-sourceSongs.push({ file: "Bandas Sonoras/Dallas - Dallas Theme.mp3", title: "Dallas Theme", artist: "Dallas" });
-sourceSongs.push({ file: "Bandas Sonoras/La que se avecina - La que se avecina.mp3", title: "La que se avecina", artist: "La que se avecina" });
-sourceSongs.push({ file: "Bandas Sonoras/Un paso adelante - Sinton\u00eda Un paso adelante.mp3", title: "Sinton\u00eda Un paso adelante", artist: "Un paso adelante" });
-sourceSongs.push({ file: "Bandas Sonoras/Friends - I'll Be There for You.mp3", title: "I'll Be There for You", artist: "Friends" });
-sourceSongs.push({ file: "Bandas Sonoras/Los Simpsons - The Simpsons Theme.mp3", title: "The Simpsons Theme", artist: "Los Simpsons" });
-sourceSongs.push({ file: "Bandas Sonoras/Expediente X - The X-Files Theme.mp3", title: "The X-Files Theme", artist: "Expediente X" });
-sourceSongs.push({ file: "Bandas Sonoras/Aqu\u00ed no hay quien viva - Que bol\u00e1.mp3", title: "Que bol\u00e1", artist: "Aqu\u00ed no hay quien viva" });
-sourceSongs.push({ file: "Bandas Sonoras/Juego de Tronos - Main Title Theme.mp3", title: "Main Title Theme", artist: "Juego de Tronos" });
-sourceSongs.push({ file: "Bandas Sonoras/La Casa de Papel - Bella Ciao.mp3", title: "Bella Ciao", artist: "La Casa de Papel" });
-sourceSongs.push({ file: "Bandas Sonoras/Stranger Things - Stranger Things Theme.mp3", title: "Stranger Things Theme", artist: "Stranger Things" });
-sourceSongs.push({ file: "Bandas Sonoras/M\u00e9dico de Familia - M\u00e9dico de Familia.mp3", title: "M\u00e9dico de Familia", artist: "M\u00e9dico de Familia" });
-sourceSongs.push({ file: "Bandas Sonoras/Farmacia de Guardia - Sinton\u00eda Principal.mp3", title: "Sinton\u00eda Principal", artist: "Farmacia de Guardia" });
-sourceSongs.push({ file: "Bandas Sonoras/Verano Azul - Sinton\u00eda Principal.mp3", title: "Sinton\u00eda Principal", artist: "Verano Azul" });
-sourceSongs.push({ file: "Bandas Sonoras/Cu\u00e9ntame c\u00f3mo pas\u00f3 - Cu\u00e9ntame.mp3", title: "Cu\u00e9ntame", artist: "Cu\u00e9ntame c\u00f3mo pas\u00f3" });
-sourceSongs.push({ file: "Bandas Sonoras/F\u00edsica o Qu\u00edmica - F\u00edsica o Qu\u00edmica.mp3", title: "F\u00edsica o Qu\u00edmica", artist: "F\u00edsica o Qu\u00edmica" });
-sourceSongs.push({ file: "Bandas Sonoras/Compa\u00f1eros - Compa\u00f1eros.mp3", title: "Compa\u00f1eros", artist: "Compa\u00f1eros" });
-sourceSongs.push({ file: "Bandas Sonoras/Ana y los Siete - Ana y los Siete.mp3", title: "Ana y los Siete", artist: "Ana y los Siete" });
-sourceSongs.push({ file: "Bandas Sonoras/Los Serrano - 1 m\u00e1s 1 son 7.mp3", title: "1 m\u00e1s 1 son 7", artist: "Los Serrano" });
-sourceSongs.push({ file: "Bandas Sonoras/El Pr\u00edncipe de Bel-Air - Sinton\u00eda Principal Espa\u00f1ol.mp3", title: "Sinton\u00eda Principal Espa\u00f1ol", artist: "El Pr\u00edncipe de Bel-Air" });
-sourceSongs.push({ file: "Bandas Sonoras/Manos a la Obra - Manos a la Obra.mp3", title: "Manos a la Obra", artist: "Manos a la Obra" });
-sourceSongs.push({ file: "Bandas Sonoras/7 vidas - 7 vidas.mp3", title: "7 vidas", artist: "7 vidas" });
-sourceSongs.push({ file: "Bandas Sonoras/Los hombres de Paco - Nada que perder.mp3", title: "Nada que perder", artist: "Los hombres de Paco" });
-sourceSongs.push({ file: "Bandas Sonoras/A\u00edda - A\u00edda Theme.mp3", title: "A\u00edda Theme", artist: "A\u00edda" });
-sourceSongs.push({ file: "Bandas Sonoras/Al salir de clase - Al salir de clase.mp3", title: "Al salir de clase", artist: "Al salir de clase" });
-sourceSongs.push({ file: "Bandas Sonoras/Heidi - Abuelito dime t\u00fa.mp3", title: "Abuelito dime t\u00fa", artist: "Heidi" });
-sourceSongs.push({ file: "Bandas Sonoras/Marco - No te vayas mam\u00e1.mp3", title: "No te vayas mam\u00e1", artist: "Marco" });
-sourceSongs.push({ file: "Bandas Sonoras/Mazinger Z - Mazinger Z.mp3", title: "Mazinger Z", artist: "Mazinger Z" });
-sourceSongs.push({ file: "Bandas Sonoras/Willy Fog - La vuelta al mundo de Willy Fog.mp3", title: "La vuelta al mundo de Willy Fog", artist: "Willy Fog" });
-sourceSongs.push({ file: "Bandas Sonoras/David el Gnomo - David el Gnomo.mp3", title: "David el Gnomo", artist: "David el Gnomo" });
-sourceSongs.push({ file: "Bandas Sonoras/Dartac\u00e1n y los Tres Mosqueperros - Eran uno, dos y tres.mp3", title: "Eran uno, dos y tres", artist: "Dartac\u00e1n y los Tres Mosqueperros" });
-sourceSongs.push({ file: "Bandas Sonoras/\u00c9rase una vez... el hombre - \u00c9rase una vez el hombre.mp3", title: "\u00c9rase una vez el hombre", artist: "\u00c9rase una vez... el hombre" });
-sourceSongs.push({ file: "Bandas Sonoras/Oliver y Benji - Campeones.mp3", title: "Campeones", artist: "Oliver y Benji" });
-sourceSongs.push({ file: "Bandas Sonoras/Dragon Ball - Songoku y sus amigos.mp3", title: "Songoku y sus amigos", artist: "Dragon Ball" });
-sourceSongs.push({ file: "Bandas Sonoras/Los Picapiedra - Meet The Flintstones.mp3", title: "Meet The Flintstones", artist: "Los Picapiedra" });
-sourceSongs.push({ file: "Bandas Sonoras/Los Supers\u00f3nicos - The Jetsons Theme.mp3", title: "The Jetsons Theme", artist: "Los Supers\u00f3nicos" });
-sourceSongs.push({ file: "Bandas Sonoras/Inspector Gadget - Inspector Gadget Theme.mp3", title: "Inspector Gadget Theme", artist: "Inspector Gadget" });
-sourceSongs.push({ file: "Bandas Sonoras/Pok\u00e9mon - Hazte con todos.mp3", title: "Hazte con todos", artist: "Pok\u00e9mon" });
-sourceSongs.push({ file: "Bandas Sonoras/Shin Chan - Shin Chan.mp3", title: "Shin Chan", artist: "Shin Chan" });
-sourceSongs.push({ file: "Bandas Sonoras/Doraemon - Doraemon.mp3", title: "Doraemon", artist: "Doraemon" });
-sourceSongs.push({ file: "Bandas Sonoras/Los Fruittis - Somos los Fruittis.mp3", title: "Somos los Fruittis", artist: "Los Fruittis" });
-sourceSongs.push({ file: "Bandas Sonoras/La Abeja Maya - La Abeja Maya.mp3", title: "La Abeja Maya", artist: "La Abeja Maya" });
-sourceSongs.push({ file: "Bandas Sonoras/Star Wars - Main Title.mp3", title: "Main Title", artist: "Star Wars" });
-sourceSongs.push({ file: "Bandas Sonoras/Indiana Jones - Raiders March.mp3", title: "Raiders March", artist: "Indiana Jones" });
-sourceSongs.push({ file: "Bandas Sonoras/Superman - Superman Main Theme.mp3", title: "Superman Main Theme", artist: "Superman" });
-sourceSongs.push({ file: "Bandas Sonoras/Rocky - Gonna Fly Now.mp3", title: "Gonna Fly Now", artist: "Rocky" });
-sourceSongs.push({ file: "Bandas Sonoras/Regreso al Futuro - Back to the Future Theme.mp3", title: "Back to the Future Theme", artist: "Regreso al Futuro" });
-sourceSongs.push({ file: "Bandas Sonoras/James Bond - James Bond Theme.mp3", title: "James Bond Theme", artist: "James Bond" });
-sourceSongs.push({ file: "Bandas Sonoras/Ghostbusters - Ghostbusters.mp3", title: "Ghostbusters", artist: "Ghostbusters" });
-sourceSongs.push({ file: "Bandas Sonoras/Grease - You're The One That I Want.mp3", title: "You're The One That I Want", artist: "Grease" });
-sourceSongs.push({ file: "Bandas Sonoras/Dirty Dancing - (I've Had) The Time of My Life.mp3", title: "(I've Had) The Time of My Life", artist: "Dirty Dancing" });
-sourceSongs.push({ file: "Bandas Sonoras/Flashdance - What a Feeling.mp3", title: "What a Feeling", artist: "Flashdance" });
-sourceSongs.push({ file: "Bandas Sonoras/La Historia Interminable - The NeverEnding Story.mp3", title: "The NeverEnding Story", artist: "La Historia Interminable" });
-sourceSongs.push({ file: "Bandas Sonoras/Parque Jur\u00e1sico - Jurassic Park Theme.mp3", title: "Jurassic Park Theme", artist: "Parque Jur\u00e1sico" });
-sourceSongs.push({ file: "Bandas Sonoras/Titanic - My Heart Will Go On.mp3", title: "My Heart Will Go On", artist: "Titanic" });
-sourceSongs.push({ file: "Bandas Sonoras/Misi\u00f3n Imposible - Mission Impossible Theme.mp3", title: "Mission Impossible Theme", artist: "Misi\u00f3n Imposible" });
-sourceSongs.push({ file: "Bandas Sonoras/El Guardaespaldas - I Will Always Love You.mp3", title: "I Will Always Love You", artist: "El Guardaespaldas" });
-sourceSongs.push({ file: "Bandas Sonoras/Pretty Woman - Oh Pretty Woman.mp3", title: "Oh Pretty Woman", artist: "Pretty Woman" });
-sourceSongs.push({ file: "Bandas Sonoras/Fiebre del S\u00e1bado Noche - Stayin' Alive.mp3", title: "Stayin' Alive", artist: "Fiebre del S\u00e1bado Noche" });
-sourceSongs.push({ file: "Bandas Sonoras/Torrente - Apatrullando la ciudad.mp3", title: "Apatrullando la ciudad", artist: "Torrente" });
-sourceSongs.push({ file: "Bandas Sonoras/El Rey Le\u00f3n - Hakuna Matata.mp3", title: "Hakuna Matata", artist: "El Rey Le\u00f3n" });
-sourceSongs.push({ file: "Bandas Sonoras/La Bella y la Bestia - Beauty and the Beast.mp3", title: "Beauty and the Beast", artist: "La Bella y la Bestia" });
-sourceSongs.push({ file: "Bandas Sonoras/La Sirenita - Bajo el Mar.mp3", title: "Bajo el Mar", artist: "La Sirenita" });
-sourceSongs.push({ file: "Bandas Sonoras/Frozen - Su\u00e9ltalo.mp3", title: "Su\u00e9ltalo", artist: "Frozen" });
-sourceSongs.push({ file: "Bandas Sonoras/Coco - Recu\u00e9rdame.mp3", title: "Recu\u00e9rdame", artist: "Coco" });
-sourceSongs.push({ file: "Bandas Sonoras/Toy Story - Hay un amigo en m\u00ed.mp3", title: "Hay un amigo en m\u00ed", artist: "Toy Story" });
-sourceSongs.push({ file: "Bandas Sonoras/Mary Poppins - Supercalifragilisticoespialidoso.mp3", title: "Supercalifragilisticoespialidoso", artist: "Mary Poppins" });
-sourceSongs.push({ file: "Bandas Sonoras/Harry Potter - Hedwig's Theme.mp3", title: "Hedwig's Theme", artist: "Harry Potter" });
-sourceSongs.push({ file: "Bandas Sonoras/Piratas del Caribe - He's a Pirate.mp3", title: "He's a Pirate", artist: "Piratas del Caribe" });
-sourceSongs.push({ file: "Bandas Sonoras/Tadeo Jones - Te voy a esperar.mp3", title: "Te voy a esperar", artist: "Tadeo Jones" });
-sourceSongs.push({ file: "Bandas Sonoras/Mamma Mia! - Mamma Mia.mp3", title: "Mamma Mia", artist: "Mamma Mia!" });
-sourceSongs.push({ file: "Bandas Sonoras/Footloose - Footloose.mp3", title: "Footloose", artist: "Footloose" });
-sourceSongs.push({ file: "Bandas Sonoras/Fame - Fame.mp3", title: "Fame", artist: "Fame" });
-sourceSongs.push({ file: "Bandas Sonoras/La Pantera Rosa - The Pink Panther Theme.mp3", title: "The Pink Panther Theme", artist: "La Pantera Rosa" });
-sourceSongs.push({ file: "Bandas Sonoras/Saturday Night Fever - Night Fever.mp3", title: "Night Fever", artist: "Saturday Night Fever" });
-sourceSongs.push({ file: "Bandas Sonoras/Pulp Fiction - Misirlou.mp3", title: "Misirlou", artist: "Pulp Fiction" });
-sourceSongs.push({ file: "Bandas Sonoras/Grand Prix - Sinton\u00eda Grand Prix.mp3", title: "Sinton\u00eda Grand Prix", artist: "Grand Prix" });
-sourceSongs.push({ file: "Bandas Sonoras/Cine de Barrio - Sinton\u00eda Cine de Barrio.mp3", title: "Sinton\u00eda Cine de Barrio", artist: "Cine de Barrio" });
-sourceSongs.push({ file: "Bandas Sonoras/Operaci\u00f3n Triunfo - Sinton\u00eda Principal.mp3", title: "Sinton\u00eda Principal", artist: "Operaci\u00f3n Triunfo" });
-sourceSongs.push({ file: "Bandas Sonoras/Un, dos, tres - Sinton\u00eda Un, dos, tres.mp3", title: "Sinton\u00eda Un, dos, tres", artist: "Un, dos, tres" });
-sourceSongs.push({ file: "Bandas Sonoras/Pasapalabra - Sinton\u00eda Pasapalabra.mp3", title: "Sinton\u00eda Pasapalabra", artist: "Pasapalabra" });
-sourceSongs.push({ file: "Bandas Sonoras/El Precio Justo - Sinton\u00eda El Precio Justo.mp3", title: "Sinton\u00eda El Precio Justo", artist: "El Precio Justo" });
-sourceSongs.push({ file: "Bandas Sonoras/La Bola de Cristal - Abracadabra.mp3", title: "Abracadabra", artist: "La Bola de Cristal" });
-sourceSongs.push({ file: "Bandas Sonoras/La Ruleta de la Suerte - Sinton\u00eda La Ruleta de la Suerte.mp3", title: "Sinton\u00eda La Ruleta de la Suerte", artist: "La Ruleta de la Suerte" });
-sourceSongs.push({ file: "Bandas Sonoras/\u00bfQui\u00e9n quiere ser millonario_ - Main Theme.mp3", title: "Main Theme", artist: "\u00bfQui\u00e9n quiere ser millonario?" });
-sourceSongs.push({ file: "Bandas Sonoras/El Hormiguero - Sinton\u00eda El Hormiguero.mp3", title: "Sinton\u00eda El Hormiguero", artist: "El Hormiguero" });
-sourceSongs.push({ file: "Bandas Sonoras/Barrio S\u00e9samo - Barrio S\u00e9samo.mp3", title: "Barrio S\u00e9samo", artist: "Barrio S\u00e9samo" });
-sourceSongs.push({ file: "Bandas Sonoras/Cr\u00f3nicas Marcianas - Sinton\u00eda Cr\u00f3nicas Marcianas.mp3", title: "Sinton\u00eda Cr\u00f3nicas Marcianas", artist: "Cr\u00f3nicas Marcianas" });

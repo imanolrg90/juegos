@@ -88,6 +88,41 @@ Las fotos de patrocinadores, tanto antes de revelar como al pulsar una bola patr
 
 ## 🎵 Personalización
 
+### Mantenimiento de bingos
+
+En el bingo pulsa **Mantenimiento de bingos**. Desde ahí puedes abrir **Crear bingo**
+y **Editar songs.js**, o seleccionar **Canciones** o **Patrocinadores** para:
+
+- Consultar las carpetas y sus archivos, crear y renombrar carpetas.
+- Subir hasta 90 archivos por vez (MP3 para canciones; imágenes admitidas para
+  patrocinadores, hasta 50 MB por archivo), renombrar o sustituir archivos.
+- Escuchar una canción en una ventana emergente, desplazarla con la barra del
+  reproductor o avanzar 10 segundos. Al cerrar la ventana se detiene la escucha.
+- Enviar archivos o carpetas completas a la papelera, con confirmación, y restaurarlos
+  desde el panel. Las versiones sustituidas también se conservan allí. Para restaurar,
+  la carpeta padre debe existir y la ruta original debe estar libre: si está ocupada,
+  mueve primero el archivo o carpeta actual a la papelera.
+
+La subida se procesa de uno en uno: muestra el avance y, si alguno falla, continúa con
+los demás y detalla cuáles debes seleccionar de nuevo. No sobrescribe archivos existentes.
+
+La papelera está en `bingo-trash`, excluida de Git. No borres esa carpeta si quieres
+mantener la recuperación; las entradas permanecen hasta restaurarlas. No se pueden
+gestionar enlaces ni borrar o renombrar la carpeta obligatoria `estandar`.
+Al subir un MP3 nuevo se añade al catálogo; al renombrar o borrar canciones o carpetas
+se actualizan sus rutas, metadatos e inicios guardados en `js/songs.js`. Al restaurar
+se recuperan también las entradas e inicios eliminados. Si el catálogo contiene
+una entrada con formato que no se puede actualizar con seguridad, se informa del
+error sin aplicar la operación: usa el editor de código para corregirlo.
+
+El mantenimiento requiere sesión y servidor Python de un único proceso; se bloquea
+mientras se descarga una lista. Recarga el bingo para aplicar cambios del catálogo.
+Los archivos se comparten con otros juegos: renombrarlos, sustituirlos o moverlos
+puede interrumpir una partida o reproducción en curso; realiza estas operaciones
+cuando no se estén usando. Los cambios en patrocinadores se detectan al abrir el
+bingo o iniciar uno nuevo. El editor de código conserva su propia copia de seguridad,
+independiente de la papelera.
+
 ### Crear una lista de bingo desde el navegador
 
 Esta utilidad usa el servidor **Python/Flask** (no el servidor Node ni el HTML abierto directamente).
@@ -104,7 +139,7 @@ y VS Code usen instalaciones diferentes. Instala el paquete en ese mismo intérp
 y reinicia el servidor; instalarlo en otro Python no resuelve el error.
 
 También necesitas **FFmpeg** en PATH, o `ffmpeg.exe` y `ffprobe.exe` junto a `app.py`.
-Entra en `http://localhost:5002`, inicia sesión y abre el bingo. Pulsa **Crear bingo**,
+Entra en `http://localhost:5002`, inicia sesión y abre el bingo. Pulsa **Mantenimiento de bingos → Crear bingo**,
 escribe el nombre de la lista y pega las canciones, una por línea, preferiblemente
 `Artista - Título`. Se ignoran líneas vacías, comentarios que empiezan por `#` y duplicados
 exactos. Se admiten hasta 300 canciones; un tablero completo sigue necesitando al menos 90 distintas.
@@ -143,7 +178,7 @@ Ejecuta esta utilidad con el servidor local de un único proceso, como `python a
 
 #### Editar songs.js desde Crear bingo
 
-Abre **Crear bingo → Editar songs.js (código completo)**. Se carga el contenido real de
+Abre **Mantenimiento de bingos → Editar songs.js**. Se carga el contenido real de
 `js/songs.js`, que puedes modificar y guardar desde el navegador. **Cargar / recargar archivo**
 permite recuperar la última versión; pide confirmación si descarta cambios pendientes.
 El editor avisa antes de abandonar la página con cambios sin guardar. Cerrar la ventana

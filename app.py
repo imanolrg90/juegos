@@ -11,8 +11,14 @@ import math
 from bingo_song_starts import SongNotFoundError, save_song_start
 from bingo_creation import BingoCreator, CreationBusyError
 from bingo_catalog_editor import CatalogChangedError, read_catalog, save_catalog
+import bingo_maintenance
 
 app = Flask(__name__, static_folder='.', static_url_path='')
+
+@app.before_request
+def protect_bingo_trash():
+    if request.path.lstrip('/').replace('\\', '/').split('/')[0].casefold() == 'bingo-trash':
+        return 'No disponible', 404
 
 # --- CONFIGURACIÓN DE SEGURIDAD ---
 app.secret_key = 'clave_secreta_super_segura_para_la_fiesta'  # Necesario para las sesiones
@@ -773,6 +779,46 @@ def scatter_full_reset():
 
 bingo_command_queue = []
 bingo_creator = BingoCreator()
+
+
+@app.route('/api/bingo/maintenance', methods=['GET', 'POST'])
+def bingo_maintenance_api():
+    if not session.get('logged_in'):
+        return jsonify({"error": "Inicia sesion para gestionar bingos."}), 401
+    if request.method == 'POST' and request.headers.get('Origin') and request.headers['Origin'] != request.host_url.rstrip('/'):
+        return jsonify({"error": "Origen no permitido."}), 403
+    try:
+        if request.method == 'GET':
+            result = bingo_maintenance.snapshot(app.root_path, request.args.get('kind'))
+        else:
+            if request.content_length and request.content_length > bingo_maintenance.MAX_UPLOAD + 1_000_000:
+                return jsonify({"error": "El archivo supera el limite permitido."}), 413
+            data = request.form if request.mimetype == 'multipart/form-data' else request.get_json(silent=True)
+            if not isinstance(data, dict) and request.mimetype != 'multipart/form-data':
+                return jsonify({"error": "Se esperaba un objeto JSON."}), 400
+            kind = data.get('kind')
+            action = data.get('action')
+            with bingo_creator.lock:
+                if bingo_creator.job and bingo_creator.job['status'] == 'running':
+                    return jsonify({"error": "Espera a que termine la descarga antes de modificar archivos."}), 409
+                if action == 'folder-create':
+                    bingo_maintenance.create_folder(app.root_path, kind, data.get('folder'))
+                    result = {"message": "Carpeta creada."}
+                else:
+                    result = bingo_maintenance.transaction(
+                        app.root_path, kind, action, data.get('folder'), data.get('name'),
+                        data.get('newName'), request.files.get('file'), data.get('trashId')
+                    )
+        response = jsonify(result)
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except (ValueError, UnicodeError) as error:
+        return jsonify({"error": str(error)}), 400
+    except (FileExistsError, FileNotFoundError) as error:
+        return jsonify({"error": str(error)}), 409
+    except OSError:
+        app.logger.exception('Error en mantenimiento de bingos')
+        return jsonify({"error": "No se pudo completar la operacion. Revisa los permisos y el espacio disponible."}), 500
 
 
 @app.route('/api/bingo/catalog', methods=['GET', 'POST'])
