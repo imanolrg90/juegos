@@ -99,5 +99,53 @@ class BingoSongStartsTests(unittest.TestCase):
         self.assertEqual(self.read_catalog(), before)
 
 
+class BingoRemoteStateTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+        for name, value in (
+            ('bingo_command_queue', []),
+            ('bingo_remote_state', None),
+            ('bingo_remote_state_time', 0.0),
+        ):
+            context = patch('app.' + name, value)
+            context.start()
+            self.addCleanup(context.stop)
+        self.state = {
+            'songId': 'session-1', 'position': 12.345, 'duration': 90.5,
+            'paused': True, 'canSave': True, 'saveResult': None,
+        }
+
+    def test_publishes_state_without_changing_command_queue_protocol(self):
+        self.client.post('/api/bingo/send-command', json={'cmd': 'seek:session-1:12.345'})
+        response = self.client.post('/api/bingo/get-command', json=self.state)
+        self.assertEqual(response.get_json()['cmd'], 'seek:session-1:12.345')
+        self.assertIsNone(self.client.get('/api/bingo/get-command').get_json()['cmd'])
+        response = self.client.get('/api/bingo/remote-state')
+        self.assertEqual(response.get_json()['state'], self.state)
+        self.assertEqual(response.headers['Cache-Control'], 'no-store')
+
+    def test_stale_and_invalid_state(self):
+        with patch('app.time.monotonic', return_value=100):
+            self.client.post('/api/bingo/get-command', json=self.state)
+        with patch('app.time.monotonic', return_value=103):
+            self.assertIsNone(self.client.get('/api/bingo/remote-state').get_json()['state'])
+        for invalid in (None, {}, {**self.state, 'position': float('nan')},
+                        {**self.state, 'paused': 'yes'}, {**self.state, 'saveResult': []}):
+            with self.subTest(state=invalid):
+                response = self.client.post('/api/bingo/get-command', json=invalid)
+                self.assertEqual(response.status_code, 400)
+
+    def test_publishes_save_progress_and_result(self):
+        for result in (
+            {'id': 'request-1', 'pending': True},
+            {'id': 'request-1', 'ok': True, 'message': 'Inicio guardado.'},
+            {'id': 'request-2', 'ok': False, 'message': 'No se pudo guardar.'},
+        ):
+            with self.subTest(result=result):
+                state = {**self.state, 'saveResult': result}
+                self.assertEqual(self.client.post('/api/bingo/get-command', json=state).status_code, 200)
+                self.assertEqual(self.client.get('/api/bingo/remote-state').get_json()['state'], state)
+
+
 if __name__ == '__main__':
     unittest.main()

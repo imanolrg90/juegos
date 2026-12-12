@@ -778,6 +778,8 @@ def scatter_full_reset():
 # ==========================================
 
 bingo_command_queue = []
+bingo_remote_state = None
+bingo_remote_state_time = 0.0
 bingo_creator = BingoCreator()
 
 
@@ -940,10 +942,47 @@ def bingo_send_command():
     bingo_command_queue.append(request.json.get('cmd'))
     return jsonify({"status": "ok"})
 
-@app.route('/api/bingo/get-command', methods=['GET'])
+@app.route('/api/bingo/get-command', methods=['GET', 'POST'])
 def bingo_get_command():
+    global bingo_remote_state, bingo_remote_state_time
+    if request.method == 'POST':
+        state = request.get_json(silent=True)
+        if not isinstance(state, dict) or set(state) != {
+            'songId', 'position', 'duration', 'paused', 'canSave', 'saveResult'
+        }:
+            return jsonify({"error": "Estado del reproductor no válido."}), 400
+        song_id = state['songId']
+        numbers = (state['position'], state['duration'])
+        result = state['saveResult']
+        if (
+            (song_id is not None and (not isinstance(song_id, str) or not 1 <= len(song_id) <= 100))
+            or any(isinstance(value, bool) or not isinstance(value, (int, float))
+                   or not math.isfinite(value) or value < 0 for value in numbers)
+            or not isinstance(state['paused'], bool) or not isinstance(state['canSave'], bool)
+            or (result is not None and (
+                not isinstance(result, dict)
+                or not isinstance(result.get('id'), str) or not 1 <= len(result['id']) <= 100
+                or (result.get('pending') is not True and (
+                    not isinstance(result.get('ok'), bool)
+                    or not isinstance(result.get('message'), str) or len(result['message']) > 500
+                ))
+            ))
+        ):
+            return jsonify({"error": "Estado del reproductor no válido."}), 400
+        bingo_remote_state = state
+        bingo_remote_state_time = time.monotonic()
     cmd = bingo_command_queue.pop(0) if bingo_command_queue else None
-    return jsonify({"cmd": cmd})
+    response = jsonify({"cmd": cmd})
+    response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
+@app.route('/api/bingo/remote-state', methods=['GET'])
+def bingo_get_remote_state():
+    state = bingo_remote_state if time.monotonic() - bingo_remote_state_time < 3 else None
+    response = jsonify({"state": state})
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 # ==========================================
 # 4. LÓGICA DE PULSADORES (BUZZER)

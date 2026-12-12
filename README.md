@@ -216,6 +216,8 @@ El proceso verifica cada respaldo antes de reemplazar el audio, no toca otras li
 
 En el reproductor del bingo, tanto clásico como Halloween, sitúate en el punto deseado y pulsa **💾**, a la derecha del botón de avance de 10 segundos (**Guardar inicio desde aquí**). El botón se habilita cuando se ha cargado una canción. Se guarda el instante del clic, con precisión de milisegundos; al volver a pulsarlo se sustituye el inicio anterior de esa misma canción (identificada por su ruta completa).
 
+En el mando del móvil, la barra muestra la posición y duración de la canción. Puedes arrastrarla o escribir un segundo exacto y pulsar **Ir**; **Guardar inicio** guarda la posición mostrada y confirma el resultado en el móvil. Para elegir un instante sin que avance, pausa primero la reproducción. El ordenador debe mantener abierto el bingo y conectado al mismo servidor.
+
 El servidor escribe un bloque de inicios al final de `js/songs.js`, sin reformatear ni reescribir las canciones originales. Este bloque aplica la propiedad `startTime` a las canciones correspondientes y prevalece sobre un inicio declarado previamente en el objeto. No es un ajuste exclusivo del navegador: persiste en disco. Guardar desde 0:00 permite volver al principio.
 
 La reproducción normal y manual del bingo usa ese inicio en las siguientes reproducciones, también al recuperar una partida. Guardarlo no reinicia ni desplaza el audio que está sonando. Si el punto guardado supera la duración del archivo, se avisa para que puedas corregirlo. Un error de escritura se muestra en el reproductor, sin anunciar un guardado correcto.

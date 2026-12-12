@@ -12,25 +12,25 @@
             font-family: 'Outfit', sans-serif;
             display: flex;
             flex-direction: column;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             touch-action: manipulation;
         }
-        .header { padding: 20px; text-align: center; background: rgba(0,0,0,0.2); font-size: 1.2rem; }
+        .header { padding: 12px; text-align: center; background: rgba(0,0,0,0.2); font-size: 1.1rem; }
         
         .grid {
             flex: 1;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto auto auto 1fr; /* Añadida fila auto para volumen */
-            gap: 15px;
-            padding: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-content: start;
+            gap: 10px;
+            padding: 12px;
         }
 
         button {
             border: none;
-            border-radius: 20px;
-            font-size: 1.2rem;
+            border-radius: 14px;
+            font-size: 1rem;
             font-weight: bold;
             color: white;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
@@ -39,20 +39,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 12px 6px;
         }
         button:active { transform: scale(0.95); }
+        button:disabled, input:disabled { opacity: 0.5; cursor: not-allowed; }
         
         /* Controles de Audio */
-        .btn-play { grid-column: span 2; background: #667eea; font-size: 1.5rem; }
+        .btn-play { background: #667eea; }
         .btn-seek { background: #444; }
 
         /* CONTROL DE VOLUMEN (NUEVO) */
         .volume-container {
-            grid-column: span 2;
+            grid-column: 1 / -1;
             background: rgba(255,255,255,0.1);
             border-radius: 20px;
-            padding: 10px 20px;
+            padding: 10px 14px;
             display: flex;
             align-items: center;
             gap: 15px;
@@ -61,17 +62,41 @@
         /* Slider personalizado */
         input[type=range] {
             flex: 1;
+            min-width: 0;
             accent-color: #00b894; /* Color verde del slider */
             height: 6px;
             cursor: pointer;
         }
 
-        /* Botón de Flujo (GRANDE) */
+        .timeline-container {
+            grid-column: 1 / -1;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 12px;
+        }
+        .timeline-container input[type=range] { width: 100%; margin: 12px 0; }
+        .timeline-times { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+        .timeline-actions { display: flex; align-items: end; gap: 8px; margin-top: 10px; }
+        .timeline-actions label { flex: 1; min-width: 0; font-size: 0.8rem; }
+        .timeline-actions input {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 4px;
+            padding: 10px;
+            border: 0;
+            border-radius: 10px;
+            font: inherit;
+        }
+        .timeline-actions button { min-height: 42px; padding: 8px 12px; background: #667eea; }
+        #saveStartBtn { background: #007f68; }
+        #remoteNotice { grid-column: 1 / -1; margin: 0; min-height: 1.2em; font-size: 0.85rem; }
+        #remoteNotice[data-error="true"] { color: #ffb3a8; }
+
         .btn-flow {
-            grid-column: span 2;
-            font-size: 2rem;
+            grid-column: 1 / -1;
+            font-size: 1.3rem;
             text-transform: uppercase;
-            height: 100%; 
+            min-height: 75px;
         }
         
         .btn-reveal { background: #ff6b6b; } 
@@ -85,9 +110,8 @@
     <div class="header">📱 CONTROL BINGO</div>
     
     <div class="grid">
-        <button class="btn-play" onclick="sendCommand('play_pause')">⏯️ PLAY / PAUSE</button>
-        
         <button class="btn-seek" onclick="sendCommand('rewind')">⏪ -10s</button>
+        <button class="btn-play" onclick="sendCommand('play_pause')">⏯️ Play/Pause</button>
         <button class="btn-seek" onclick="sendCommand('forward')">+10s ⏩</button>
 
         <div class="volume-container">
@@ -98,6 +122,20 @@
             <span style="font-size: 1.5rem;">🔊</span>
         </div>
 
+        <div class="timeline-container">
+            <label for="remoteSeek">Posición de la canción</label>
+            <input id="remoteSeek" type="range" min="0" max="0" step="0.001" value="0" disabled>
+            <div class="timeline-times"><span id="remoteTime">0:00.000</span><span id="remoteDuration">0:00.000</span></div>
+            <div class="timeline-actions">
+                <label for="remoteSeconds">Segundo exacto
+                    <input id="remoteSeconds" type="number" min="0" step="0.001" inputmode="decimal" disabled>
+                </label>
+                <button id="seekToBtn" type="button" disabled>Ir</button>
+                <button id="saveStartBtn" type="button" disabled>💾 Guardar inicio</button>
+            </div>
+        </div>
+        <p id="remoteNotice" role="status" aria-live="polite">Conectando con el bingo...</p>
+
         <button id="btnReveal" class="btn-flow btn-reveal hidden" onclick="handleFlow('reveal')">
             👀 REVELAR
         </button>
@@ -107,54 +145,188 @@
         </button>
 
         <button id="btnNext" class="btn-flow btn-next" onclick="handleFlow('next')">
-            ⏭️ SIGUIENTE<br>CANCIÓN
+            ⏭️ SIGUIENTE CANCIÓN
         </button>
     </div>
 
     <script>
-        // Función genérica para comandos simples
-        function sendCommand(action) {
-            fetch('/api/bingo/send-command', {
+        const remoteSeek = document.getElementById('remoteSeek');
+        const remoteSeconds = document.getElementById('remoteSeconds');
+        const remoteTime = document.getElementById('remoteTime');
+        const remoteDuration = document.getElementById('remoteDuration');
+        const remoteNotice = document.getElementById('remoteNotice');
+        const seekToBtn = document.getElementById('seekToBtn');
+        const saveStartBtn = document.getElementById('saveStartBtn');
+        let playerState = null;
+        let stateReceivedAt = 0;
+        let dragging = false;
+        let pendingSeek = null;
+        let pendingSave = null;
+        let polling = false;
+
+        function showNotice(message, error = false) {
+            remoteNotice.textContent = message;
+            remoteNotice.dataset.error = String(error);
+        }
+
+        async function sendCommand(action, vibrate = true) {
+            try {
+                const response = await fetch('/api/bingo/send-command', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ cmd: action })
-            }).catch(e => console.error(e));
-            
-            if(navigator.vibrate) navigator.vibrate(50);
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                if (vibrate && navigator.vibrate) navigator.vibrate(50);
+                return true;
+            } catch (error) {
+                console.error('Error enviando el comando:', error);
+                showNotice('No se pudo enviar la orden al bingo. Comprueba la conexión.', true);
+                return false;
+            }
         }
 
-        // --- LÓGICA DE FRENO PARA EL VOLUMEN ---
-        let isThrottled = false; // El semáforo (false = verde, true = rojo)
-
-        // 1. Esta es la función que se llama mientras arrastras
+        let isThrottled = false;
         function sendVolumeThrottled(val) {
-            if (isThrottled) return; // Si el semáforo está en rojo, ignoramos el movimiento
-
-            // Si está en verde, enviamos y ponemos rojo
+            if (isThrottled) return;
             sendVolume(val);
             isThrottled = true;
-
-            // Esperamos 150ms antes de ponerlo en verde otra vez
-            setTimeout(() => {
-                isThrottled = false;
-            }, 150);
+            setTimeout(() => { isThrottled = false; }, 150);
         }
 
-        // 2. Esta es la función que hace el envío real
         function sendVolume(val) {
-            const decimalVol = val / 100;
-            
-            // Enviamos con el truco "volume:0.5"
-            fetch('/api/bingo/send-command', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ cmd: 'volume:' + decimalVol })
-            }).catch(e => console.error(e));
+            sendCommand('volume:' + (val / 100), false);
         }
+
+        function formatTime(seconds) {
+            const milliseconds = Math.round(seconds * 1000);
+            const minutes = Math.floor(milliseconds / 60000);
+            const wholeSeconds = Math.floor(milliseconds / 1000) % 60;
+            return `${minutes}:${String(wholeSeconds).padStart(2, '0')}.${String(milliseconds % 1000).padStart(3, '0')}`;
+        }
+
+        function displayedPosition() {
+            if (pendingSeek) return pendingSeek.seconds;
+            if (!playerState) return 0;
+            const elapsed = playerState.paused ? 0 : (performance.now() - stateReceivedAt) / 1000;
+            return Math.min(playerState.duration, playerState.position + elapsed);
+        }
+
+        function updatePosition() {
+            if (!playerState || !playerState.songId || dragging) return;
+            const position = displayedPosition();
+            remoteSeek.value = position;
+            remoteTime.textContent = formatTime(position);
+            if (document.activeElement !== remoteSeconds) remoteSeconds.value = position.toFixed(3);
+        }
+
+        async function seekTo(seconds) {
+            if (!playerState || !playerState.songId || !Number.isFinite(seconds)
+                || seconds < 0 || seconds > playerState.duration) {
+                showNotice('Elige un segundo dentro de la duración de la canción.', true);
+                return;
+            }
+            const seek = { songId: playerState.songId, seconds, sentAt: performance.now() };
+            pendingSeek = seek;
+            updatePosition();
+            showNotice('Enviando posición...');
+            if (!await sendCommand(`seek:${seek.songId}:${seconds}`) && pendingSeek === seek) pendingSeek = null;
+        }
+
+        remoteSeek.addEventListener('input', () => {
+            dragging = true;
+            remoteTime.textContent = formatTime(Number(remoteSeek.value));
+            remoteSeconds.value = Number(remoteSeek.value).toFixed(3);
+        });
+        remoteSeek.addEventListener('change', () => {
+            dragging = false;
+            seekTo(Number(remoteSeek.value));
+        });
+        seekToBtn.addEventListener('click', () => {
+            if (remoteSeconds.value === '') {
+                showNotice('Escribe el segundo al que quieres ir.', true);
+                return;
+            }
+            seekTo(Number(remoteSeconds.value));
+        });
+        saveStartBtn.addEventListener('click', async () => {
+            if (!playerState || !playerState.songId) return;
+            const seconds = dragging ? Number(remoteSeek.value) : displayedPosition();
+            if (seconds >= playerState.duration) {
+                showNotice('Elige un punto anterior al final de la canción.', true);
+                return;
+            }
+            const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+            pendingSave = { id, sentAt: performance.now() };
+            saveStartBtn.disabled = true;
+            showNotice('Guardando inicio...');
+            if (!await sendCommand(`save-start:${playerState.songId}:${seconds.toFixed(3)}:${id}`)) pendingSave = null;
+        });
+
+        async function pollState() {
+            if (polling) return;
+            polling = true;
+            try {
+                const response = await fetch('/api/bingo/remote-state', { cache: 'no-store' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const { state } = await response.json();
+                if (!state) {
+                    playerState = null;
+                    pendingSeek = null;
+                    showNotice('Esperando conexión con el bingo en el ordenador.', true);
+                } else {
+                    if (!playerState && !pendingSave) showNotice(state.songId ? 'Reproductor conectado.' : 'Esperando una canción.');
+                    if (playerState && playerState.songId !== state.songId) pendingSeek = null;
+                    playerState = state;
+                    stateReceivedAt = performance.now();
+                    if (pendingSeek && pendingSeek.songId === state.songId) {
+                        const difference = state.position - pendingSeek.seconds;
+                        if (difference >= -0.15 && difference <= (state.paused ? 0.15 : 2)) {
+                            pendingSeek = null;
+                            if (!pendingSave) showNotice('Posición actualizada.');
+                        } else if (performance.now() - pendingSeek.sentAt > 5000) {
+                            pendingSeek = null;
+                            if (!pendingSave) showNotice('No se pudo confirmar el salto. Inténtalo de nuevo.', true);
+                        }
+                    }
+                    if (pendingSave && state.saveResult && state.saveResult.id === pendingSave.id && !state.saveResult.pending) {
+                        showNotice(state.saveResult.message, !state.saveResult.ok);
+                        pendingSave = null;
+                    }
+                }
+                const ready = !!playerState && !!playerState.songId;
+                remoteSeek.disabled = !ready;
+                remoteSeconds.disabled = !ready;
+                seekToBtn.disabled = !ready;
+                saveStartBtn.disabled = !ready || !playerState.canSave || !!pendingSave;
+                if (ready) {
+                    remoteSeek.max = playerState.duration;
+                    remoteSeconds.max = playerState.duration;
+                    remoteDuration.textContent = formatTime(playerState.duration);
+                    updatePosition();
+                }
+            } catch (error) {
+                console.error('Error consultando el reproductor:', error);
+                playerState = null;
+                pendingSeek = null;
+                remoteSeek.disabled = remoteSeconds.disabled = seekToBtn.disabled = saveStartBtn.disabled = true;
+                showNotice('No se puede consultar el bingo. Comprueba la conexión.', true);
+            } finally {
+                if (pendingSave && performance.now() - pendingSave.sentAt > 15000) {
+                    pendingSave = null;
+                    showNotice('No se pudo confirmar el guardado. Comprueba el reproductor antes de reintentar.', true);
+                }
+                polling = false;
+            }
+        }
+
+        pollState();
+        setInterval(pollState, 500);
+        setInterval(updatePosition, 100);
 
         // LÓGICA DE ESTADOS (Botones que aparecen/desaparecen)
-        function handleFlow(action) {
-            sendCommand(action);
+        async function handleFlow(action) {
+            if (!await sendCommand(action)) return;
 
             const btnReveal = document.getElementById('btnReveal');
             const btnConfirm = document.getElementById('btnConfirm');

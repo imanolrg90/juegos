@@ -202,6 +202,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedStartsStorageKey = 'bingoUseSavedStarts';
     let loadedSong = null;
     let savingSongStart = false;
+    const remoteSessionId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    let remoteSongNumber = 0;
+    let remoteSaveResult = null;
     let applySavedStartToLoadedSong = true;
     let playbackVolume = Number(volumeSlider.value);
     let savedStartFade = null;
@@ -276,6 +279,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadSongAudio(song) {
         cancelStartFade();
         loadedSong = song;
+        remoteSongNumber++;
+        remoteSaveResult = null;
         applySavedStartToLoadedSong = useSavedStarts.checked;
         songStartNotice.textContent = '';
         songStartNotice.dataset.error = 'false';
@@ -309,14 +314,16 @@ document.addEventListener('DOMContentLoaded', () => {
         saveSongStartBtn.disabled = true;
     });
 
-    saveSongStartBtn.addEventListener('click', async () => {
-        if (saveSongStartBtn.disabled || !loadedSong) return;
+    async function saveSongStart(time = audioPlayer.currentTime) {
+        if (saveSongStartBtn.disabled || !loadedSong) {
+            return { ok: false, message: 'No hay una canción lista para guardar.' };
+        }
         const file = loadedSong.file;
-        const seconds = Math.round(audioPlayer.currentTime * 1000) / 1000;
+        const seconds = Math.round(time * 1000) / 1000;
         if (!Number.isFinite(seconds) || seconds < 0 || seconds >= audioPlayer.duration) {
             songStartNotice.dataset.error = 'true';
             songStartNotice.textContent = 'Elige un punto anterior al final de la canción.';
-            return;
+            return { ok: false, message: songStartNotice.textContent };
         }
         savingSongStart = true;
         updateSaveSongStartButton();
@@ -344,18 +351,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (loadedSong?.file === file) loadedSong.startTime = saved.startTime;
             if (currentSongObj?.file === file) currentSongObj.startTime = saved.startTime;
             saveGameState();
-            if (loadedSong?.file === file) {
-                songStartNotice.textContent = `Inicio guardado en ${formatTime(saved.startTime)} para esta canción.`;
-            }
+            const message = `Inicio guardado en ${formatTime(saved.startTime)} para esta canción.`;
+            if (loadedSong?.file === file) songStartNotice.textContent = message;
+            return { ok: true, message };
         } catch (error) {
             console.error('Error guardando el inicio:', error);
             songStartNotice.dataset.error = 'true';
             songStartNotice.textContent = error.message;
+            return { ok: false, message: error.message };
         } finally {
             savingSongStart = false;
             updateSaveSongStartButton();
         }
-    });
+    }
+
+    saveSongStartBtn.addEventListener('click', () => saveSongStart());
 
     // 1. Botón Play/Pause
     if(pBtnPlay) {
@@ -1072,6 +1082,28 @@ function playNextSong() {
         }
 
         const player = document.getElementById('audioPlayer');
+        if (typeof cmd === 'string' && (cmd.startsWith('seek:') || cmd.startsWith('save-start:'))) {
+            const [action, songId, value, requestId] = cmd.split(':');
+            const seconds = Number(value);
+            const currentId = `${remoteSessionId}-${remoteSongNumber}`;
+            const valid = songId === currentId && loadedSong && player.readyState >= 1
+                && Number.isFinite(player.duration) && player.duration > 0
+                && value !== '' && Number.isFinite(seconds) && seconds >= 0 && seconds <= player.duration;
+            if (action === 'seek') {
+                if (valid) seekPlayback(seconds);
+                else console.warn('Salto remoto rechazado: la canción o el instante ya no son válidos.');
+            } else if (requestId) {
+                if (!valid) {
+                    remoteSaveResult = { id: requestId, ok: false, message: 'La canción ha cambiado o el instante ya no es válido.' };
+                } else {
+                    remoteSaveResult = { id: requestId, pending: true };
+                    saveSongStart(seconds).then(result => {
+                        remoteSaveResult = { id: requestId, ...result, message: result.message.slice(0, 500) };
+                    });
+                }
+            }
+            return;
+        }
         
         switch(cmd) {
             case 'next':
@@ -1117,14 +1149,35 @@ function playNextSong() {
     }
 
     // 2. Polling (Escuchar al servidor cada 500ms)
+    let remotePollInFlight = false;
     setInterval(() => {
-        fetch('/api/bingo/get-command')
-            .then(res => res.json())
+        if (remotePollInFlight) return;
+        remotePollInFlight = true;
+        const ready = !!loadedSong && audioPlayer.readyState >= 1
+            && Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0;
+        const state = {
+            songId: ready ? `${remoteSessionId}-${remoteSongNumber}` : null,
+            position: ready ? audioPlayer.currentTime : 0,
+            duration: ready ? audioPlayer.duration : 0,
+            paused: audioPlayer.paused,
+            canSave: ready && !saveSongStartBtn.disabled,
+            saveResult: remoteSaveResult
+        };
+        fetch('/api/bingo/get-command', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+        })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
             .then(data => {
                 // Si hay comando, pasamos TODO el objeto 'data'
                 if(data.cmd) executeRemoteCommand(data);
             })
-            .catch(err => console.error("Error polling remote:", err));
+            .catch(err => console.error("Error polling remote:", err))
+            .finally(() => { remotePollInFlight = false; });
     }, 500);
 
     const qrBtn = document.createElement('button');
