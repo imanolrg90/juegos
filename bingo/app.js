@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- REFERENCIAS DOM ---
     const gridContainer = document.getElementById('bingoGrid');
+    const bingoSetup = document.getElementById('bingoSetup');
     const newGameBtn = document.getElementById('newGameBtn');
     const nextSongBtn = document.getElementById('nextSongBtn');
     const manualBtn = document.getElementById('manualBtn');
@@ -579,6 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Si ya se jugó (played: true), no le ponemos 'golden-ball' 
                 // para que se vea roja (.marked) según tu regla.
             });
+            bingoSetup.open = false;
             console.log("Estado restaurado.");
 
         } catch (e) {
@@ -784,6 +786,7 @@ function handleManualClick(number) {
         updateSponsorBadges();
         assignGoldenBalls();
         saveGameState();
+        bingoSetup.open = false;
     }
 // --- SIGUIENTE CANCIÓN (MODIFICADO CON BOLITAS) ---
 function playNextSong() {

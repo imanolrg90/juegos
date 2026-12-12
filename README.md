@@ -6,9 +6,11 @@ Una aplicación web interactiva para jugar bingo musical con 90 números y canci
 
 ### Panel Izquierdo - Controles
 - **🎲 Nuevo Bingo**: Reinicia la partida, limpia los números y carga todas las canciones
+- **Configuración del bingo**: Agrupa la categoría de canciones, los patrocinadores y el mantenimiento. Se pliega al iniciar o recuperar una partida y se puede volver a desplegar.
 - **⏭️ Siguiente Canción**: Reproduce una canción aleatoria asociada a un número
 - **✓ Mostrar Resultado**: Marca el número y detiene la música
 - **Estadísticas**: Muestra canciones jugadas y estado del juego
+- **Eventos especiales**: Las bolas sin marcar conservan el color del tema y se distinguen por un borde discontinuo; al marcarlas usan el mismo color que las demás.
 
 ### Panel Derecho - Grid de Números
 - Grid de 9×10 con números del 1 al 90

@@ -247,8 +247,9 @@ body.christmas-mode {
     transform: translateX(-50%);
 }
 .christmas-mode .bingo-number.golden-ball:not(.marked) {
-    background: radial-gradient(circle at 30% 25%, #fff9ce, #e6bd52 55%, #a7771a);
-    color: #422910;
+    background: radial-gradient(circle at 30% 25%, #5b9c7d, #205d4b 65%, #16463a);
+    color: #f3fff2;
+    border: 2px dashed #c8ead5;
 }
 .christmas-mode .bingo-number.marked {
     background: radial-gradient(circle at 30% 25%, #ffb5a5, #cf3140 50%, #8a1b30);

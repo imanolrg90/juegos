@@ -92,20 +92,25 @@
 
             <!-- Controles -->
             <div class="controls-grid">
-                <select id="categorySelect" class="category-select">
-                    <option value="all">📁 Todas las Categorías</option>
-                </select>
+                <details id="bingoSetup" open>
+                    <summary class="bingo-setup-summary">Configuración del bingo</summary>
+                    <div class="controls-grid bingo-setup-controls">
+                        <select id="categorySelect" class="category-select" aria-label="Categoría de canciones">
+                            <option value="all">📁 Todas las Categorías</option>
+                        </select>
 
-                <label for="sponsorFolderSelect">Carpeta de patrocinadores</label>
-                <select id="sponsorFolderSelect" class="category-select" aria-describedby="sponsorFolderNotice" disabled>
-                    <option value="estandar">estandar</option>
-                </select>
-                <p id="sponsorFolderNotice" role="status">Cargando patrocinadores...</p>
+                        <label for="sponsorFolderSelect">Carpeta de patrocinadores</label>
+                        <select id="sponsorFolderSelect" class="category-select" aria-describedby="sponsorFolderNotice" disabled>
+                            <option value="estandar">estandar</option>
+                        </select>
+                        <p id="sponsorFolderNotice" role="status">Cargando patrocinadores...</p>
 
-                <button id="newGameBtn" class="btn btn-primary" disabled>
-                    🎲 Nuevo Bingo
-                </button>
-                <button id="maintenanceBtn" class="btn btn-outline" type="button">Mantenimiento de bingos</button>
+                        <button id="newGameBtn" class="btn btn-primary" disabled>
+                            🎲 Nuevo Bingo
+                        </button>
+                        <button id="maintenanceBtn" class="btn btn-outline" type="button">Mantenimiento de bingos</button>
+                    </div>
+                </details>
                 
                 <button id="nextSongBtn" class="btn btn-success" disabled>
                     ⏭️ Siguiente Canción
