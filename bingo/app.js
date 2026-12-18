@@ -825,7 +825,7 @@ function playNextSong() {
         guessModal.style.display = 'flex'; 
         gameContent.style.display = 'none'; // Se oculta hasta que termine la cuenta atrás
 
-        // --- A) LÓGICA DE BOLA DORADA (CONGA/BRINDIS) ---
+        // --- A) LÓGICA DE BOLA DORADA (BRINDIS) ---
         const specialMsgContainer = document.getElementById('specialEventContainer');
         
         if (specialMsgContainer) {
@@ -835,26 +835,8 @@ function playNextSong() {
             specialMsgContainer.innerHTML = '';
 
             // Verificar si tiene evento especial
-            if (currentSongObj.specialType) {
-            specialMsgContainer.style.display = 'block';
-            
-            // CONGA
-            if (currentSongObj.specialType === 'conga') {
-                specialMsgContainer.innerHTML = `
-                    <div class="party-container conga-mode">
-                        <div class="party-mascot theme-halloween" aria-hidden="true">🧙‍♀️</div>
-                        <div class="party-mascot theme-christmas" aria-hidden="true">🦌</div>
-                        <div class="party-title">
-                            <span class="party-classic-icon" aria-hidden="true">🚂</span> ¡¡CONGA!! <span class="party-classic-icon" aria-hidden="true">💃</span>
-                        </div>
-                        <div class="party-subtitle">
-                            ¡NADIE SENTADO! ¡A BAILAR!
-                        </div>
-                    </div>
-                `;
-            } 
-            // BRINDIS
-            else if (currentSongObj.specialType === 'brindis') {
+            if (currentSongObj.specialType === 'brindis') {
+                specialMsgContainer.style.display = 'block';
                 specialMsgContainer.innerHTML = `
                     <div class="party-container brindis-mode">
                         <div class="party-mascot theme-halloween" aria-hidden="true">👻</div>
@@ -868,7 +850,6 @@ function playNextSong() {
                     </div>
                 `;
             }
-        }
         }
         
         // --- B) LÓGICA DE PATROCINADOR ---
@@ -1301,40 +1282,12 @@ function updateSponsorBadges() {
         // Limpiar clases visuales en el grid
         document.querySelectorAll('.bingo-number').forEach(el => el.classList.remove('golden-ball'));
 
-        // --- TIPO 1: CONGAS (2 bolas, entre el 1 y el 40, SIN patrocinador) ---
-        // Filtramos candidatos válidos
-        let congaCandidates = currentPlaylist.filter(s => 
-            s.number <= 40 && 
+        // --- BRINDIS (7 bolas, cualquiera 1-90, SIN patrocinador) ---
+        let brindisCandidates = currentPlaylist.filter(s => 
             (!s.patrocinador || s.patrocinador.trim() === "")
         );
 
-        // Elegimos 2 al azar
-        for (let i = 0; i < 2; i++) {
-            if (congaCandidates.length === 0) break;
-            const randomIndex = Math.floor(Math.random() * congaCandidates.length);
-            const chosen = congaCandidates[randomIndex];
-            
-            // Marcar en los datos
-            chosen.specialType = 'conga';
-            
-            // Marcar visualmente en el grid
-            const cell = document.getElementById(`cell-${chosen.number}`);
-            if (cell) cell.classList.add('golden-ball');
-
-            console.log(`💃 Conga asignada al número ${chosen.number}`);
-            
-            // Lo quitamos de candidatos para no repetirlo
-            congaCandidates.splice(randomIndex, 1);
-        }
-
-        // --- TIPO 2: BRINDIS (5 bolas, cualquiera 1-90, SIN patro, SIN conga) ---
-        // Filtramos candidatos: Sin patro Y que no sea ya una conga
-        let brindisCandidates = currentPlaylist.filter(s => 
-            (!s.patrocinador || s.patrocinador.trim() === "") && 
-            s.specialType !== 'conga'
-        );
-
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 7; i++) {
             if (brindisCandidates.length === 0) break;
             const randomIndex = Math.floor(Math.random() * brindisCandidates.length);
             const chosen = brindisCandidates[randomIndex];

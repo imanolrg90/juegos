@@ -250,6 +250,28 @@
         '¡Aquí regalamos ilusiones, que el perrito piloto está de oferta!',
         '¡Atención, que esto se pone más emocionante que la final de la Copa del Rey!',
         '¡Uy, uy, uy, que esta tiene pinta de premio gordo!',
+        '¡La suerte está echada, la panera preparada y la familia revolucionada!',
+        '¡Que me la quitan, que me la quitan, que esta panera está exquisita!',
+        '¡La suerte gira, la panera espera y aquí se está poniendo la cosa muy seria!',
+        '¡Que ruede la bolita y que Dios reparta el embutido!',
+        '¡La bolita, la bolita, que a unos les da alegría y a otros se la quita!',
+        '¡Atención, atención! ¡Que viene otra bolita cargadita de emoción!',
+        '¡Remuevo, remuevo y al que no le toque, que se compre un huevo!',
+        '¡Venga, señora, venga, caballero, que aquí se gana sin gastar dinero!',
+        '¡Al rico salchichón, que levante la mano quien tenga un buen cartón!',
+        '¡Que viene, que va, que la suerte no sabemos dónde caerá!',
+        '¡Venga, venga, cartoncito, que te falta un numerito!',
+        '¡Una bolita por aquí, otra bolita por allá, y alguno sin marcar na de na!',
+        '¡Suerte, salero y alegría, que no se regala una panera todos los días!',
+        '¡Que salga la bolita premiada, que tengo a la familia desesperada!',
+        '¡Hoy no tenemos muñeca Chochona, pero tenemos una panera que impresiona!',
+        '¡Atención, señoras y señores! ¡La muñeca Chochona no ha venido porque está de vacaciones!',
+        '¡Aquí no hay enchufe, ni primo, ni hermano, que la suerte la tengo yo en la mano!',
+        '¡La última moda, la última novedad, una panera gratis por Navidad!',
+        '¡Venga, señores, menos lamentos, que la panera está llena de alimentos!',
+        '¡Al rico chorizo, al rico turrón, que nadie me pierda de vista el cartón!',
+        '¡Al rico premio, al rico regalo, que aquí hasta el más tacaño sale ganando!'
+
     ];
     let lastPhrase = -1;
 

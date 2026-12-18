@@ -1112,7 +1112,6 @@ const sourceSongs = [
   { file: "Bandas Sonoras/Expediente X - The X-Files Theme.mp3", title: "The X-Files Theme", artist: "Expediente X", year: 1993, decade: "90s" },
   { file: "Bandas Sonoras/Aquí no hay quien viva.mp3", title: "Que bolá", artist: "Aquí no hay quien viva", year: 2003, decade: "00s" },
   { file: "Bandas Sonoras/Juego de Tronos - Main Title Theme.mp3", title: "Main Title Theme", artist: "Juego de Tronos", year: 2011, decade: "10s" },
-  { file: "Bandas Sonoras/La Casa de Papel - Bella Ciao.mp3", title: "Bella Ciao", artist: "La Casa de Papel", year: 2017, decade: "10s" },
   { file: "Bandas Sonoras/Stranger Things - Stranger Things Theme.mp3", title: "Stranger Things Theme", artist: "Stranger Things", year: 2016, decade: "10s" },
   { file: "Bandas Sonoras/Médico de Familia - Médico de Familia.mp3", title: "Médico de Familia", artist: "Médico de Familia", year: 1995, decade: "90s" },
   { file: "Bandas Sonoras/Farmacia de Guardia - Sintonía Principal.mp3", title: "Sintonía Principal", artist: "Farmacia de Guardia", year: 1991, decade: "90s" },
@@ -1138,7 +1137,6 @@ const sourceSongs = [
   { file: "Bandas Sonoras/Oliver y Benji - Campeones.mp3", title: "Campeones", artist: "Oliver y Benji", year: 1983, decade: "80s" },
   { file: "Bandas Sonoras/Dragon Ball - Songoku y sus amigos.mp3", title: "Songoku y sus amigos", artist: "Dragon Ball", year: 1986, decade: "80s" },
   { file: "Bandas Sonoras/Los Picapiedra - Meet The Flintstones.mp3", title: "Meet The Flintstones", artist: "Los Picapiedra", year: 1960, decade: "60s" },
-  { file: "Bandas Sonoras/Los Supersónicos - The Jetsons Theme.mp3", title: "The Jetsons Theme", artist: "Los Supersónicos", year: 1962, decade: "60s" },
   { file: "Bandas Sonoras/Inspector Gadget - Inspector Gadget Theme.mp3", title: "Inspector Gadget Theme", artist: "Inspector Gadget", year: 1983, decade: "80s" },
   { file: "Bandas Sonoras/Pokémon - Hazte con todos.mp3", title: "Hazte con todos", artist: "Pokémon", year: 1997, decade: "90s" },
   { file: "Bandas Sonoras/Shin Chan - Shin Chan.mp3", title: "Shin Chan", artist: "Shin Chan", year: 1992, decade: "90s" },
@@ -1167,7 +1165,6 @@ const sourceSongs = [
   { file: "Bandas Sonoras/La Bella y la Bestia - Beauty and the Beast.mp3", title: "Beauty and the Beast", artist: "La Bella y la Bestia", year: 1991, decade: "90s" },
   { file: "Bandas Sonoras/La Sirenita - Bajo el Mar.mp3", title: "Bajo el Mar", artist: "La Sirenita", year: 1989, decade: "80s" },
   { file: "Bandas Sonoras/Frozen - Suéltalo.mp3", title: "Suéltalo", artist: "Frozen", year: 2013, decade: "10s" },
-  { file: "Bandas Sonoras/Coco - Recuérdame.mp3", title: "Recuérdame", artist: "Coco", year: 2017, decade: "10s" },
   { file: "Bandas Sonoras/Toy Story - Hay un amigo en mí.mp3", title: "Hay un amigo en mí", artist: "Toy Story", year: 1995, decade: "90s" },
   { file: "Bandas Sonoras/Mary Poppins - Supercalifragilisticoespialidoso.mp3", title: "Supercalifragilisticoespialidoso", artist: "Mary Poppins", year: 1964, decade: "60s" },
   { file: "Bandas Sonoras/Harry Potter - Hedwig's Theme.mp3", title: "Hedwig's Theme", artist: "Harry Potter", year: 2001, decade: "00s" },
@@ -1187,9 +1184,55 @@ const sourceSongs = [
   { file: "Bandas Sonoras/El Precio Justo - Sintonía El Precio Justo.mp3", title: "Sintonía El Precio Justo", artist: "El Precio Justo", year: 1988, decade: "80s" },
   { file: "Bandas Sonoras/La Bola de Cristal - Abracadabra.mp3", title: "Abracadabra", artist: "La Bola de Cristal", year: 1984, decade: "80s" },
   { file: "Bandas Sonoras/La Ruleta de la Suerte - Sintonía La Ruleta de la Suerte.mp3", title: "Sintonía La Ruleta de la Suerte", artist: "La Ruleta de la Suerte", year: 1990, decade: "90s" },
-  { file: "Bandas Sonoras/¿Quién quiere ser millonario_ - Main Theme.mp3", title: "Main Theme", artist: "¿Quién quiere ser millonario?", year: 1999, decade: "90s" },
   { file: "Bandas Sonoras/El Hormiguero - Sintonía El Hormiguero.mp3", title: "Sintonía El Hormiguero", artist: "El Hormiguero", year: 2006, decade: "00s" },
   { file: "Bandas Sonoras/Barrio Sésamo - Barrio Sésamo.mp3", title: "Barrio Sésamo", artist: "Barrio Sésamo", year: 1979, decade: "70s" },
-  { file: "Bandas Sonoras/Crónicas Marcianas - Sintonía Crónicas Marcianas.mp3", title: "Sintonía Crónicas Marcianas", artist: "Crónicas Marcianas", year: 1997, decade: "90s" }
 ];
 
+sourceSongs.push({ file: "Bandas Sonoras/Los payasos de la tele - Habia una vez una vez un circo.mp3", title: "Habia una vez una vez un circo", artist: "Los payasos de la tele" });
+sourceSongs.push({ file: "Bandas Sonoras/Sorpresa Sorpresa 1996 - 1999.mp3", title: "1999", artist: "Sorpresa Sorpresa 1996" });
+sourceSongs.push({ file: "Bandas Sonoras/Que Apostamos feat. Ana Obreg\u00f3n Ramon Garcia.mp3", title: "Que Apostamos feat. Ana Obreg\u00f3n Ramon Garcia", artist: "" });
+sourceSongs.push({ file: "Bandas Sonoras/All\u00e1 T\u00fa - Alla tu.mp3", title: "Alla tu", artist: "All\u00e1 T\u00fa" });
+sourceSongs.push({ file: "Bandas Sonoras/Curro Jim\u00e9nez - Cabecera.mp3", title: "Cabecera", artist: "Curro Jim\u00e9nez" });
+// BEGIN BINGO SONG START TIMES
+const BINGO_SONG_START_TIMES = {
+    "Bandas Sonoras/7 vidas - 7 vidas.mp3": 12.455,
+    "Bandas Sonoras/Ana y los Siete - Ana y los Siete.mp3": 6.442,
+    "Bandas Sonoras/Aquí no hay quien viva.mp3": 8.756,
+    "Bandas Sonoras/Cine de Barrio - Sintonía Cine de Barrio.mp3": 0,
+    "Bandas Sonoras/Compañeros - Compañeros.mp3": 4.777,
+    "Bandas Sonoras/Cuéntame cómo pasó - Cuéntame.mp3": 4.861,
+    "Bandas Sonoras/Dallas - Dallas Theme.mp3": 8.057,
+    "Bandas Sonoras/El Equipo A - The A-Team Theme.mp3": 22.228,
+    "Bandas Sonoras/El Príncipe de Bel-Air - Sintonía Principal Español.mp3": 8.77,
+    "Bandas Sonoras/El Rey León - Hakuna Matata.mp3": 10.896,
+    "Bandas Sonoras/Frozen - Suéltalo.mp3": 62.7,
+    "Bandas Sonoras/Grease - You're The One That I Want.mp3": 66.609,
+    "Bandas Sonoras/Heidi - Abuelito dime tú.mp3": 19.858,
+    "Bandas Sonoras/Indiana Jones - Raiders March.mp3": 13.322,
+    "Bandas Sonoras/James Bond - James Bond Theme.mp3": 33.894,
+    "Bandas Sonoras/Juego de Tronos - Main Title Theme.mp3": 22.269,
+    "Bandas Sonoras/La Bella y la Bestia - Beauty and the Beast.mp3": 22.281,
+    "Bandas Sonoras/La Bola de Cristal - Abracadabra.mp3": 36.097,
+    "Bandas Sonoras/La Historia Interminable - The NeverEnding Story.mp3": 12.476,
+    "Bandas Sonoras/La Sirenita - Bajo el Mar.mp3": 18.896,
+    "Bandas Sonoras/La que se avecina - La que se avecina.mp3": 5.842,
+    "Bandas Sonoras/Los Picapiedra - Meet The Flintstones.mp3": 30.871,
+    "Bandas Sonoras/Los Simpsons - The Simpsons Theme.mp3": 12.243,
+    "Bandas Sonoras/Los hombres de Paco - Nada que perder.mp3": 0,
+    "Bandas Sonoras/Marco - No te vayas mamá.mp3": 12.204,
+    "Bandas Sonoras/Mary Poppins - Supercalifragilisticoespialidoso.mp3": 30.208,
+    "Bandas Sonoras/Mazinger Z - Mazinger Z.mp3": 9.63,
+    "Bandas Sonoras/Misión Imposible - Mission Impossible Theme.mp3": 5.945,
+    "Bandas Sonoras/Operación Triunfo - Sintonía Principal.mp3": 4.701,
+    "Bandas Sonoras/Parque Jurásico - Jurassic Park Theme.mp3": 122.771,
+    "Bandas Sonoras/Regreso al Futuro - Back to the Future Theme.mp3": 41.928,
+    "Bandas Sonoras/Tadeo Jones - Te voy a esperar.mp3": 0,
+    "Bandas Sonoras/Verano Azul - Sintonía Principal.mp3": 25.525,
+    "Bandas Sonoras/Érase una vez... el hombre - Érase una vez el hombre.mp3": 7.037
+};
+sourceSongs.forEach(song => {
+    if (Object.prototype.hasOwnProperty.call(BINGO_SONG_START_TIMES, song.file)) {
+        song.startTime = BINGO_SONG_START_TIMES[song.file];
+    }
+});
+// END BINGO SONG START TIMES

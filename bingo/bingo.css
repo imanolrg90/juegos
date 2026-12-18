@@ -654,7 +654,7 @@ Para arreglarlo y que quede PROFESIONAL Y FIESTERO, vamos a separar el diseño (
 Vamos a crear una "Caja de Fiesta" bien diseñada que empuje el resto del contenido hacia abajo ordenadamente.
 
 PASO 1: Añadir estilos Fiesteros a bingo.css
-Copia esto al final de tu archivo CSS. Vamos a crear clases específicas para la Conga y el Brindis con animaciones de texto y degradados.
+Copia esto al final de tu archivo CSS. Vamos a crear clases específicas para el Brindis con animaciones de texto y degradados.
 
 CSS
 
@@ -698,16 +698,6 @@ CSS
     color: white;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     border: 2px solid white;
-}
-
-/* Estilos específicos para CONGA */
-.conga-mode .party-title {
-    background: -webkit-linear-gradient(45deg, #ff00cc, #3333ff);
-    -webkit-background-clip: text;
-}
-.conga-mode .party-subtitle {
-    background: linear-gradient(90deg, #ff00cc, #3333ff);
-    border-color: #ff99cc;
 }
 
 /* Estilos específicos para BRINDIS */
