@@ -50,10 +50,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const categorySelect = document.getElementById('categorySelect'); 
     const sponsorFolderSelect = document.getElementById('sponsorFolderSelect');
     const sponsorFolderNotice = document.getElementById('sponsorFolderNotice');
+    const NO_SPONSORS = '__none__';
+    const NO_SPONSORS_LABEL = 'Sin patrocinadores';
     let activeSponsorFolder = 'estandar';
     let sponsorFolders = [];
 
+    function isValidSponsorFolder(name) {
+        return name === NO_SPONSORS || sponsorFolders.some(folder => folder.name === name);
+    }
+
+    function createSponsorFolderOption(name) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name === NO_SPONSORS ? NO_SPONSORS_LABEL : name;
+        return option;
+    }
+
     function updateSponsorFolderNotice() {
+        if (sponsorFolderSelect.value === NO_SPONSORS) {
+            sponsorFolderNotice.textContent = 'El nuevo bingo no tendrá patrocinadores.';
+            return;
+        }
         const folder = sponsorFolders.find(folder => folder.name === sponsorFolderSelect.value);
         if (!folder) return;
         const count = folder.sponsors.length;
@@ -73,12 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
         sponsorFolders = catalog.folders;
         sponsorFolderSelect.replaceChildren();
         sponsorFolders.forEach(folder => {
-            const option = document.createElement('option');
-            option.value = folder.name;
-            option.textContent = folder.name;
-            sponsorFolderSelect.appendChild(option);
+            sponsorFolderSelect.appendChild(createSponsorFolderOption(folder.name));
         });
-        sponsorFolderSelect.value = sponsorFolders.some(folder => folder.name === selected) ? selected : 'estandar';
+        sponsorFolderSelect.appendChild(createSponsorFolderOption(NO_SPONSORS));
+        sponsorFolderSelect.value = isValidSponsorFolder(selected) ? selected : 'estandar';
         sponsorFolderSelect.disabled = false;
         updateSponsorFolderNotice();
     }
@@ -558,10 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
             activeSponsorFolder = state.selectedSponsorFolder || 'estandar';
-            const restoredFolder = document.createElement('option');
-            restoredFolder.value = activeSponsorFolder;
-            restoredFolder.textContent = activeSponsorFolder;
-            sponsorFolderSelect.replaceChildren(restoredFolder);
+            sponsorFolderSelect.replaceChildren(createSponsorFolderOption(activeSponsorFolder));
             playedCount = state.playedCount;
             
             if(state.selectedCategory && categorySelect) {
@@ -740,7 +752,7 @@ function handleManualClick(number) {
         if (categorySelect) categorySelect.disabled = true;
         try {
             await loadSponsorFolders();
-            if (!sponsorFolders.some(folder => folder.name === selectedFolder)) {
+            if (!isValidSponsorFolder(selectedFolder)) {
                 throw new Error('La carpeta elegida ya no existe. Selecciona otra carpeta.');
             }
         } catch (error) {
@@ -782,7 +794,9 @@ function handleManualClick(number) {
         }
 
         activeSponsorFolder = selectedFolder;
-        const sponsors = shuffleArray([...sponsorFolders.find(folder => folder.name === selectedFolder).sponsors]).slice(0, 90);
+        const sponsors = selectedFolder === NO_SPONSORS
+            ? []
+            : shuffleArray([...sponsorFolders.find(folder => folder.name === selectedFolder).sponsors]).slice(0, 90);
         const sponsorNumbers = shuffleArray([...currentPlaylist]);
         sponsors.forEach((sponsor, index) => {
             sponsorNumbers[index].patrocinador = sponsor.name;
